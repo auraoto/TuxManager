@@ -1,0 +1,569 @@
+[
+  {
+    "id": "arch",
+    "name": "Arch Linux",
+    "version": "2026.12.01",
+    "icon": "archlinux",
+    "color": "#269fe1",
+    "group": "Гибкие",
+    "desc": "Соберите систему с нуля",
+    "home": "https://archlinux.org/download/",
+    "guide": "Подключите сеть. В консоли проверьте время и список дисков командами timedatectl и lsblk. Для Wi-Fi используйте iwctl.",
+    "options": [
+      {
+        "de": "KDE Plasma",
+        "url": "https://geo.mirror.pkgbuild.com/iso/2026.12.01/archlinux-2026.12.01-x86_64.iso",
+        "hash": "f8afaefe7db7f33017f6b510526f565867b4482977c68e8b2d3b6471f274f468"
+      },
+      {
+        "de": "GNOME",
+        "url": "https://geo.mirror.pkgbuild.com/iso/2026.12.01/archlinux-2026.12.01-x86_64.iso",
+        "hash": "f8afaefe7db7f33017f6b510526f565867b4482977c68e8b2d3b6471f274f468"
+      },
+      {
+        "de": "Xfce",
+        "url": "https://geo.mirror.pkgbuild.com/iso/2026.12.01/archlinux-2026.12.01-x86_64.iso",
+        "hash": "f8afaefe7db7f33017f6b510526f565867b4482977c68e8b2d3b6471f274f468"
+      },
+      {
+        "de": "Cinnamon",
+        "url": "https://geo.mirror.pkgbuild.com/iso/2026.12.01/archlinux-2026.12.01-x86_64.iso",
+        "hash": "f8afaefe7db7f33017f6b510526f565867b4482977c68e8b2d3b6471f274f468"
+      },
+      {
+        "de": "Sway",
+        "url": "https://geo.mirror.pkgbuild.com/iso/2026.12.01/archlinux-2026.12.01-x86_64.iso",
+        "hash": "f8afaefe7db7f33017f6b510526f565867b4482977c68e8b2d3b6471f274f468"
+      },
+      {
+        "de": "Hyprland",
+        "url": "https://geo.mirror.pkgbuild.com/iso/2026.12.01/archlinux-2026.12.01-x86_64.iso",
+        "hash": "f8afaefe7db7f33017f6b510526f565867b4482977c68e8b2d3b6471f274f468"
+      },
+      {
+        "de": "Без графики",
+        "url": "https://geo.mirror.pkgbuild.com/iso/2026.12.01/archlinux-2026.12.01-x86_64.iso",
+        "hash": "f8afaefe7db7f33017f6b510526f565867b4482977c68e8b2d3b6471f274f468"
+      }
+    ]
+  },
+  {
+    "id": "ubu",
+    "name": "Ubuntu",
+    "version": "26.04.1 LTS",
+    "icon": "ubuntu",
+    "color": "#f46332",
+    "group": "Для старта",
+    "desc": "Универсальная система с длительной поддержкой",
+    "home": "https://ubuntu.com/download/desktop",
+    "guide": "В меню загрузки выберите Try or Install. Проверьте сеть и звук в live-сессии. Откройте установщик соответствующего выпуска, выберите язык, раскладку и приложения.",
+    "options": [
+      {
+        "de": "GNOME",
+        "url": "https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.iso",
+        "hash": "601e30fbf5d97759367c632e2c33630665039b7e2158fd068403da3ccf1bda1f"
+      },
+      {
+        "de": "KDE Plasma",
+        "url": "https://cdimage.ubuntu.com/kubuntu/releases/26.04/release/kubuntu-26.04.1-desktop-amd64.iso",
+        "hash": "831e4d4bb85098339ba43d3502cd6619b27e76daf37246a084cd68a6413090b8"
+      },
+      {
+        "de": "Xfce",
+        "url": "https://cdimage.ubuntu.com/xubuntu/releases/26.04/release/xubuntu-26.04.1-desktop-amd64.iso",
+        "hash": "0cd5160f72ae6b7a26be7a29248b60cbd579b9e6aa8fbd274e95264da0ade43d"
+      }
+    ]
+  },
+  {
+    "id": "deb",
+    "name": "Debian",
+    "version": "13.8.0",
+    "icon": "debian",
+    "color": "#ed477b",
+    "group": "Для старта",
+    "desc": "Стабильная база и сетевой установщик",
+    "home": "https://www.debian.org/distrib/",
+    "guide": "Запустите Graphical install, подключитесь к сети и выберите зеркало. В «Выборе программ» отметьте нужное окружение, снимите галочки с остальных. Netinst загружает пакеты по сети.",
+    "options": [
+      {
+        "de": "GNOME",
+        "url": "https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.8.0-amd64-netinst.iso",
+        "hash": "3770c7a54890f7574a68a8b402e553806a81d6bccfb379554caad3a9a857931e"
+      },
+      {
+        "de": "KDE Plasma",
+        "url": "https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.8.0-amd64-netinst.iso",
+        "hash": "3770c7a54890f7574a68a8b402e553806a81d6bccfb379554caad3a9a857931e"
+      },
+      {
+        "de": "Xfce",
+        "url": "https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.8.0-amd64-netinst.iso",
+        "hash": "3770c7a54890f7574a68a8b402e553806a81d6bccfb379554caad3a9a857931e"
+      },
+      {
+        "de": "Cinnamon",
+        "url": "https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.8.0-amd64-netinst.iso",
+        "hash": "3770c7a54890f7574a68a8b402e553806a81d6bccfb379554caad3a9a857931e"
+      },
+      {
+        "de": "MATE",
+        "url": "https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.8.0-amd64-netinst.iso",
+        "hash": "3770c7a54890f7574a68a8b402e553806a81d6bccfb379554caad3a9a857931e"
+      },
+      {
+        "de": "LXQt",
+        "url": "https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.8.0-amd64-netinst.iso",
+        "hash": "3770c7a54890f7574a68a8b402e553806a81d6bccfb379554caad3a9a857931e"
+      },
+      {
+        "de": "Без графики",
+        "url": "https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.8.0-amd64-netinst.iso",
+        "hash": "3770c7a54890f7574a68a8b402e553806a81d6bccfb379554caad3a9a857931e"
+      }
+    ]
+  },
+  {
+    "id": "mint",
+    "name": "Linux Mint",
+    "version": "27",
+    "icon": "linuxmint",
+    "color": "#8bc862",
+    "group": "Для старта",
+    "desc": "Привычный рабочий стол для перехода с Windows",
+    "home": "https://linuxmint.com/download.php",
+    "guide": "Запустите Start Linux Mint. На рабочем столе откройте Install Linux Mint. Выберите язык и раскладку, при необходимости включите кодеки. После запуска установленной системы проверьте менеджер драйверов.",
+    "options": [
+      {
+        "de": "Cinnamon",
+        "url": "https://ftp.fau.de/mint/iso/stable/27/linuxmint-27-cinnamon-64bit.iso",
+        "hash": "ec7a7bf20016d2fcc571f3ab677a153086d190c2a956fd15d85e822f48aabbec"
+      },
+      {
+        "de": "MATE",
+        "url": "https://ftp.fau.de/mint/iso/stable/27/linuxmint-27-mate-64bit.iso",
+        "hash": "0c15e6846a78485f371829cbe106545bd4fe76f5e7bfffa42323f04c17abbe18"
+      },
+      {
+        "de": "Xfce",
+        "url": "https://ftp.fau.de/mint/iso/stable/27/linuxmint-27-xfce-64bit.iso",
+        "hash": "fe25a1fd43be35ca11634d9c4f351900d5dabc31599d89924eada674b9b8ff25"
+      }
+    ]
+  },
+  {
+    "id": "cachy",
+    "name": "CachyOS",
+    "version": "26.11.23",
+    "icon": "cachyos",
+    "color": "#28cdba",
+    "group": "Игровые",
+    "desc": "На базе Arch с оптимизациями для новых ПК",
+    "home": "https://cachyos.org/download/",
+    "guide": "Загрузите Live Desktop и подключитесь к интернету. В CachyOS Hello запустите установщик, проверьте регион и выберите рабочий стол при сетевой установке.",
+    "options": [
+      {
+        "de": "KDE Plasma",
+        "url": "https://iso.cachyos.org/desktop/261123/cachyos-desktop-linux-261123.iso",
+        "hash": "bb9d4c4091ef6445e78f1a67052d9d3f22bdff2608f3b2e226bac99bb0b708ec"
+      },
+      {
+        "de": "GNOME",
+        "url": "https://iso.cachyos.org/desktop/261123/cachyos-desktop-linux-261123.iso",
+        "hash": "bb9d4c4091ef6445e78f1a67052d9d3f22bdff2608f3b2e226bac99bb0b708ec"
+      },
+      {
+        "de": "Xfce",
+        "url": "https://iso.cachyos.org/desktop/261123/cachyos-desktop-linux-261123.iso",
+        "hash": "bb9d4c4091ef6445e78f1a67052d9d3f22bdff2608f3b2e226bac99bb0b708ec"
+      },
+      {
+        "de": "Hyprland",
+        "url": "https://iso.cachyos.org/desktop/261123/cachyos-desktop-linux-261123.iso",
+        "hash": "bb9d4c4091ef6445e78f1a67052d9d3f22bdff2608f3b2e226bac99bb0b708ec"
+      }
+    ]
+  },
+  {
+    "id": "fed",
+    "name": "Fedora",
+    "version": "45",
+    "icon": "fedora",
+    "color": "#629ffc",
+    "group": "Для старта",
+    "desc": "Новые технологии и свежие пакеты",
+    "home": "https://fedoraproject.org/",
+    "guide": "Запустите Live-систему, затем Install Fedora. Выберите язык, время и целевой накопитель. Окружение определено редакцией ISO. После установки пройдите начальную настройку пользователя.",
+    "options": [
+      {
+        "de": "GNOME",
+        "url": "https://download.fedoraproject.org/pub/fedora/linux/releases/45/Workstation/x86_64/iso/Fedora-Workstation-Live-45-1.4.x86_64.iso",
+        "hash": "68338c6bfe4f0d64151f2e47efe9f44a8855ad05b460e56b844fb3fa2c9a3beb"
+      },
+      {
+        "de": "KDE Plasma",
+        "url": "https://download.fedoraproject.org/pub/fedora/linux/releases/45/KDE/x86_64/iso/Fedora-KDE-Desktop-Live-45-1.4.x86_64.iso",
+        "hash": "79703d9f3b21a4f7873f2874ec129d6511cb00a08532d8f9b36daacaa96e97a5"
+      },
+      {
+        "de": "Xfce",
+        "url": "https://download.fedoraproject.org/pub/fedora/linux/releases/45/Spins/x86_64/iso/Fedora-Xfce-Live-45-1.4.x86_64.iso",
+        "hash": "66e695a5b1f4203822af220e30152c1e4837d640a3aabd51ac41c6ef2cb9180c"
+      },
+      {
+        "de": "Cinnamon",
+        "url": "https://download.fedoraproject.org/pub/fedora/linux/releases/45/Spins/x86_64/iso/Fedora-Cinnamon-Live-45-1.4.x86_64.iso",
+        "hash": "3916445a58bcc66f82851acbd6a689708c3be5fad7120183e94b864f838ffdd5"
+      },
+      {
+        "de": "Sway",
+        "url": "https://download.fedoraproject.org/pub/fedora/linux/releases/45/Spins/x86_64/iso/Fedora-Sway-Live-45-1.4.x86_64.iso",
+        "hash": "41b26951ea25552ec68bc4c5b730da6d20d0803db31974cffc3b9424ab717351"
+      }
+    ]
+  },
+  {
+    "id": "nob",
+    "name": "Nobara",
+    "version": "44",
+    "icon": "nobara",
+    "color": "#936ff1",
+    "group": "Игровые",
+    "desc": "Игры и мультимедиа на базе Fedora",
+    "home": "https://nobaraproject.org/download.html",
+    "guide": "Выберите Desktop, подключите сеть и запустите установщик. Укажите рабочий стол в его меню. После первой загрузки используйте штатный менеджер обновлений Nobara.",
+    "options": [
+      {
+        "de": "KDE Plasma",
+        "url": "https://nobara-images.nobaraproject.org/Nobara-44-Desktop-2026-12-11.iso",
+        "hash": "a52d86db184c71b3ad8e407ee26019b12af4866f00691668213ad8c13d7542af"
+      },
+      {
+        "de": "GNOME",
+        "url": "https://nobara-images.nobaraproject.org/Nobara-44-Desktop-2026-12-11.iso",
+        "hash": "a52d86db184c71b3ad8e407ee26019b12af4866f00691668213ad8c13d7542af"
+      },
+      {
+        "de": "Tessel",
+        "url": "https://nobara-images.nobaraproject.org/Nobara-44-Desktop-2026-12-11.iso",
+        "hash": "a52d86db184c71b3ad8e407ee26019b12af4866f00691668213ad8c13d7542af"
+      }
+    ]
+  },
+  {
+    "id": "void",
+    "name": "Void Linux",
+    "version": "2025.02.02",
+    "icon": "voidlinux",
+    "color": "#7ebb72",
+    "group": "Гибкие",
+    "desc": "Лёгкая система с runit и XBPS",
+    "home": "https://voidlinux.org/download/",
+    "guide": "В live-системе откройте терминал, запустите sudo void-installer. Настройте сеть и клавиатуру. Выберите Local как источник для сохранения состава образа. Настройте пользователя и загрузчик.",
+    "options": [
+      {
+        "de": "Xfce",
+        "url": "https://repo-default.voidlinux.org/live/current/void-live-x86_64-20250202-xfce.iso",
+        "hash": "40ff378e6cbc74680b30eb0af0003af0abc750b2589f18d4733f9f30bcc79d5b"
+      },
+      {
+        "de": "Без графики",
+        "url": "https://repo-default.voidlinux.org/live/current/void-live-x86_64-20250202-base.iso",
+        "hash": "0f7439f500740f62dd18972cae448cec7d8a85032c7eb8f1bf946100d9a92161"
+      }
+    ]
+  },
+  {
+    "id": "nix",
+    "name": "NixOS",
+    "version": "26.11",
+    "icon": "nixos",
+    "color": "#82b4ff",
+    "group": "Гибкие",
+    "desc": "Воспроизводимая конфигурация системы",
+    "home": "https://nixos.org/download/",
+    "guide": "Запустите графический установщик, подключитесь к сети. Укажите регион, пользователя и рабочий стол. Сохраните копию /etc/nixos/configuration.nix после установки.",
+    "options": [
+      {
+        "de": "GNOME",
+        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.3145.278fc0985ac9/nixos-graphical-26.11.3145.278fc0985ac9-x86_64-linux.iso",
+        "hash": "331a44c4875fa9604679e937d6aa7009d4e9c428c55cf1e59192b00c0012134b"
+      },
+      {
+        "de": "KDE Plasma",
+        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.3145.278fc0985ac9/nixos-graphical-26.11.3145.278fc0985ac9-x86_64-linux.iso",
+        "hash": "331a44c4875fa9604679e937d6aa7009d4e9c428c55cf1e59192b00c0012134b"
+      },
+      {
+        "de": "Xfce",
+        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.3145.278fc0985ac9/nixos-graphical-26.11.3145.278fc0985ac9-x86_64-linux.iso",
+        "hash": "331a44c4875fa9604679e937d6aa7009d4e9c428c55cf1e59192b00c0012134b"
+      },
+      {
+        "de": "Cinnamon",
+        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.3145.278fc0985ac9/nixos-graphical-26.11.3145.278fc0985ac9-x86_64-linux.iso",
+        "hash": "331a44c4875fa9604679e937d6aa7009d4e9c428c55cf1e59192b00c0012134b"
+      },
+      {
+        "de": "Без графики",
+        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.3145.278fc0985ac9/nixos-graphical-26.11.3145.278fc0985ac9-x86_64-linux.iso",
+        "hash": "331a44c4875fa9604679e937d6aa7009d4e9c428c55cf1e59192b00c0012134b"
+      }
+    ]
+  },
+  {
+    "id": "kali",
+    "name": "Kali Linux",
+    "version": "2026.3",
+    "icon": "kalilinux",
+    "color": "#6aaaff",
+    "group": "Специальные",
+    "desc": "Для лабораторий информационной безопасности",
+    "home": "https://www.kali.org/get-kali/",
+    "guide": "Выберите Graphical install, настройте сеть и создайте пользователя. В Software selection оставьте одно окружение. Для знакомства с Kali удобно использовать виртуальную машину.",
+    "options": [
+      {
+        "de": "Xfce",
+        "url": "https://cdimage.kali.org/kali-2026.3/kali-linux-2026.3-installer-amd64.iso",
+        "hash": "db9cbed33edb45727d16911813c2434fcd1419585007884153be22a03b30ec2f"
+      },
+      {
+        "de": "GNOME",
+        "url": "https://cdimage.kali.org/kali-2026.3/kali-linux-2026.3-installer-amd64.iso",
+        "hash": "db9cbed33edb45727d16911813c2434fcd1419585007884153be22a03b30ec2f"
+      },
+      {
+        "de": "KDE Plasma",
+        "url": "https://cdimage.kali.org/kali-2026.3/kali-linux-2026.3-installer-amd64.iso",
+        "hash": "db9cbed33edb45727d16911813c2434fcd1419585007884153be22a03b30ec2f"
+      }
+    ]
+  },
+  {
+    "id": "man",
+    "name": "Manjaro",
+    "version": "26.1.0",
+    "icon": "manjaro",
+    "color": "#35cf98",
+    "group": "Гибкие",
+    "desc": "Готовый рабочий стол на базе Arch",
+    "home": "https://manjaro.org/products/download/x86/",
+    "guide": "Выберите подходящий режим драйверов в загрузочном меню. В live-сессии откройте Launch installer. Пройдите шаги Calamares, проверьте сводку и создайте пользователя.",
+    "options": [
+      {
+        "de": "KDE Plasma",
+        "url": "https://download.manjaro.org/kde/26.1.0/manjaro-kde-26.1.0-260812-linux71.iso",
+        "hash": "711b64362abe0b45348dc33bd4a2c654641e069b50ae9ae37c01771da880aa99"
+      },
+      {
+        "de": "Xfce",
+        "url": "https://download.manjaro.org/xfce/26.1.0/manjaro-xfce-26.1.0-260812-linux71.iso",
+        "hash": "eb8e3d3f455475c06b508f0115e2247e8764562e36176203a2315552c84afc98"
+      },
+      {
+        "de": "GNOME",
+        "url": "https://download.manjaro.org/gnome/26.1.0/manjaro-gnome-26.1.0-260812-linux71.iso",
+        "hash": "b4c94d45c0da1992dfa9c7f3fbfd1bd5ebbdebaaa61f994660e0304357eb029f"
+      }
+    ]
+  },
+  {
+    "id": "baz",
+    "name": "Bazzite",
+    "version": "Stable",
+    "icon": "bazzite",
+    "color": "#a888ff",
+    "group": "Игровые",
+    "desc": "Игровой рабочий стол для ПК",
+    "home": "https://bazzite.gg/",
+    "guide": "Проверьте соответствие образа видеокарте. Запустите установщик из live-сессии. При включённом Secure Boot сверяйтесь с документацией Bazzite по регистрации ключа. Завершите настройку при первом запуске.",
+    "options": [
+      {
+        "de": "KDE Plasma · AMD / Intel",
+        "url": "https://download.bazzite.gg/bazzite-stable-live-amd64.iso",
+        "hash": "526ab76a6febb9f49610de09fbfdfddb80f19814566803f92cca6d3a98096001"
+      },
+      {
+        "de": "GNOME · AMD / Intel",
+        "url": "https://download.bazzite.gg/bazzite-gnome-stable-live-amd64.iso",
+        "hash": "aa59bed33f87a319082274a0ac9109f73f92c4b71a3a301522fe2e4796bac4b3"
+      },
+      {
+        "de": "KDE Plasma · NVIDIA RTX",
+        "url": "https://download.bazzite.gg/bazzite-nvidia-open-stable-live-amd64.iso",
+        "hash": "562ffbf9f444bf3df40fbae3f19efdca5b59a7881bb60019c94e8983b13d9af6"
+      },
+      {
+        "de": "GNOME · NVIDIA RTX",
+        "url": "https://download.bazzite.gg/bazzite-gnome-nvidia-open-stable-live-amd64.iso",
+        "hash": "faa57825ec55f1ebf85898c479e418c9e0e0f474a58ade2ef73eb827827e209e"
+      },
+      {
+        "de": "KDE Plasma · NVIDIA GTX",
+        "url": "https://download.bazzite.gg/bazzite-nvidia-stable-live-amd64.iso",
+        "hash": "3a9504139380b7f3f86040530ec50e2fa028e6d13a45bf1c30e8d2871e8a8711"
+      },
+      {
+        "de": "GNOME · NVIDIA GTX",
+        "url": "https://download.bazzite.gg/bazzite-gnome-nvidia-stable-live-amd64.iso",
+        "hash": "2ced4551af13d010fbba22cd332e3e31f99852c17eb5f1d65dc0c591b1954a0b"
+      }
+    ]
+  },
+  {
+    "id": "eos",
+    "name": "EndeavourOS",
+    "version": "Titan Nova",
+    "icon": "endeavouros",
+    "color": "#a38bfc",
+    "group": "Гибкие",
+    "desc": "Близкая к Arch система с Calamares",
+    "home": "https://endeavouros.com/download/",
+    "guide": "В Welcome выберите Start the Installer. Для выбора рабочего стола подключитесь к сети и используйте Online. Проверьте пакеты, язык, часовой пояс и параметры загрузчика.",
+    "options": [
+      {
+        "de": "KDE Plasma",
+        "url": "https://mirror.rznet.fr/endeavouros/iso/EndeavourOS_Titan-Nova-2026.08.15.iso",
+        "hash": "3f83bd745e9d5d518bdf6fc9a24092fb5347da449a6e109c6572bf999097b8b548c4cf1848fdfb3c7c2823f558c3f5b51a127060d9c5b81b9ad89b4041bee7fa"
+      },
+      {
+        "de": "GNOME",
+        "url": "https://mirror.rznet.fr/endeavouros/iso/EndeavourOS_Titan-Nova-2026.08.15.iso",
+        "hash": "3f83bd745e9d5d518bdf6fc9a24092fb5347da449a6e109c6572bf999097b8b548c4cf1848fdfb3c7c2823f558c3f5b51a127060d9c5b81b9ad89b4041bee7fa"
+      },
+      {
+        "de": "Xfce",
+        "url": "https://mirror.rznet.fr/endeavouros/iso/EndeavourOS_Titan-Nova-2026.08.15.iso",
+        "hash": "3f83bd745e9d5d518bdf6fc9a24092fb5347da449a6e109c6572bf999097b8b548c4cf1848fdfb3c7c2823f558c3f5b51a127060d9c5b81b9ad89b4041bee7fa"
+      },
+      {
+        "de": "Cinnamon",
+        "url": "https://mirror.rznet.fr/endeavouros/iso/EndeavourOS_Titan-Nova-2026.08.15.iso",
+        "hash": "3f83bd745e9d5d518bdf6fc9a24092fb5347da449a6e109c6572bf999097b8b548c4cf1848fdfb3c7c2823f558c3f5b51a127060d9c5b81b9ad89b4041bee7fa"
+      },
+      {
+        "de": "MATE",
+        "url": "https://mirror.rznet.fr/endeavouros/iso/EndeavourOS_Titan-Nova-2026.08.15.iso",
+        "hash": "3f83bd745e9d5d518bdf6fc9a24092fb5347da449a6e109c6572bf999097b8b548c4cf1848fdfb3c7c2823f558c3f5b51a127060d9c5b81b9ad89b4041bee7fa"
+      },
+      {
+        "de": "i3",
+        "url": "https://mirror.rznet.fr/endeavouros/iso/EndeavourOS_Titan-Nova-2026.08.15.iso",
+        "hash": "3f83bd745e9d5d518bdf6fc9a24092fb5347da449a6e109c6572bf999097b8b548c4cf1848fdfb3c7c2823f558c3f5b51a127060d9c5b81b9ad89b4041bee7fa"
+      }
+    ]
+  },
+  {
+    "id": "suse",
+    "name": "openSUSE",
+    "version": "Leap 16.1",
+    "icon": "opensuse",
+    "color": "#82d660",
+    "group": "Гибкие",
+    "desc": "Стабильный выпуск Leap с установщиком Agama",
+    "home": "https://get.opensuse.org/leap/",
+    "guide": "Откройте установщик Agama и выберите openSUSE Leap. Для сетевого ISO сначала подключитесь к интернету. В разделе программного обеспечения выберите нужное окружение, затем настройте пользователя и проверьте сводку перед установкой.",
+    "options": [
+      {
+        "de": "KDE Plasma · автономный",
+        "url": "https://download.opensuse.org/distribution/leap/16.1/offline/Leap-16.1-offline-installer-x86_64.install.iso",
+        "hash": "c95738ba232a36eb31dfdf3e5f663beb672232410894ab04b1bfe0c7a803a622868a90fe631fc6c89418eca9ad181979b8817a52fdec3c203a9a5b7b997ba051"
+      },
+      {
+        "de": "GNOME · автономный",
+        "url": "https://download.opensuse.org/distribution/leap/16.1/offline/Leap-16.1-offline-installer-x86_64.install.iso",
+        "hash": "c95738ba232a36eb31dfdf3e5f663beb672232410894ab04b1bfe0c7a803a622868a90fe631fc6c89418eca9ad181979b8817a52fdec3c203a9a5b7b997ba051"
+      },
+      {
+        "de": "Xfce · автономный",
+        "url": "https://download.opensuse.org/distribution/leap/16.1/offline/Leap-16.1-offline-installer-x86_64.install.iso",
+        "hash": "c95738ba232a36eb31dfdf3e5f663beb672232410894ab04b1bfe0c7a803a622868a90fe631fc6c89418eca9ad181979b8817a52fdec3c203a9a5b7b997ba051"
+      },
+      {
+        "de": "KDE Plasma · сетевой",
+        "url": "https://download.opensuse.org/distribution/leap/16.1/offline/Leap-16.1-online-installer-x86_64.install.iso",
+        "hash": "dd3605a3be177497d71b998bb608d7a276717f0f6670f53a6047067c9551cc665f38430e8e72b6ad5f6e181f0f9294502209991da738d04547a1a32a68471f89"
+      },
+      {
+        "de": "GNOME · сетевой",
+        "url": "https://download.opensuse.org/distribution/leap/16.1/offline/Leap-16.1-online-installer-x86_64.install.iso",
+        "hash": "dd3605a3be177497d71b998bb608d7a276717f0f6670f53a6047067c9551cc665f38430e8e72b6ad5f6e181f0f9294502209991da738d04547a1a32a68471f89"
+      },
+      {
+        "de": "Xfce · сетевой",
+        "url": "https://download.opensuse.org/distribution/leap/16.1/offline/Leap-16.1-online-installer-x86_64.install.iso",
+        "hash": "dd3605a3be177497d71b998bb608d7a276717f0f6670f53a6047067c9551cc665f38430e8e72b6ad5f6e181f0f9294502209991da738d04547a1a32a68471f89"
+      }
+    ]
+  },
+  {
+    "id": "zorin",
+    "name": "Zorin OS",
+    "version": "18.2",
+    "icon": "zorin",
+    "color": "#62baff",
+    "group": "Для старта",
+    "desc": "Знакомый рабочий стол и готовые наборы приложений",
+    "home": "https://zorin.com/os/download/",
+    "guide": "В загрузочном меню запустите Try or Install Zorin OS. В пробной сессии проверьте звук, Wi-Fi и изображение. Откройте Install Zorin OS и выберите язык, раскладку и тип установки. Состав приложений и рабочий стол зависят от редакции ISO.",
+    "options": [
+      {
+        "de": "Core · GNOME",
+        "url": "https://ftp.halifax.rwth-aachen.de/zorinos/18/Zorin-OS-18.2-Core-64-bit.iso",
+        "hash": "af074bb908490b31a9ccb0ae728b77a0928c8b53b35d0a527e772c94b01bbeac"
+      },
+      {
+        "de": "Lite · Xfce",
+        "url": "https://ftp.halifax.rwth-aachen.de/zorinos/18/Zorin-OS-18.2-Lite-64-bit.iso",
+        "hash": "6cdc7072ccd3c97ab90e5d98327b1a5002aca53f0af2f5f70ad3aa0621c60210"
+      },
+      {
+        "de": "Education · GNOME",
+        "url": "https://ftp.halifax.rwth-aachen.de/zorinos/18/Zorin-OS-18.2-Education-64-bit.iso",
+        "hash": "f10227c7f8edc97b43a78975e3c88dad66d94ef36bd14bb688a56281015de6ef"
+      }
+    ]
+  },
+  {
+    "id": "gentoo",
+    "name": "Gentoo",
+    "version": "2026.12.17",
+    "icon": "gentoo",
+    "color": "#b6a4ff",
+    "group": "Гибкие",
+    "desc": "Ручная установка по Gentoo Handbook для AMD64",
+    "home": "https://www.gentoo.org/downloads/",
+    "guide": "В LiveGUI откройте терминал, а в Minimal работайте из консоли. Оба образа запускают среду ручной установки. Следуйте Gentoo Handbook для AMD64. Проверьте сеть и системное время, выберите stage3 и профиль, настройте Portage, ядро и загрузчик. Окружение целевой системы устанавливается отдельно.",
+    "options": [
+      {
+        "de": "LiveGUI · KDE Plasma",
+        "url": "https://distfiles.gentoo.org/releases/amd64/autobuilds/20261217T134558Z/livegui-amd64-20261217T134558Z.iso",
+        "hash": "351b5a3c399fe7b246b23786602642ab421df7f6e798ac7f92b0f06e37fad18412e60cc77207da5f2f0e86260ebc99a41e6db6553da3aec39cb0f6c53e0085bd"
+      },
+      {
+        "de": "Minimal · консоль",
+        "url": "https://distfiles.gentoo.org/releases/amd64/autobuilds/20261217T134558Z/install-amd64-minimal-20261217T134558Z.iso",
+        "hash": "b9d74db97b9ce4069c45f725374b8a090c8a7ef56f2edb3a874f731d29adb6c738cf970b3c6b3608d54bde06945f8083f99924ea4e42613511daa6eb854504b2"
+      }
+    ]
+  },
+  {
+    "id": "elementary",
+    "name": "elementary OS",
+    "version": "8.1",
+    "icon": "elementary",
+    "color": "#68c5fc",
+    "group": "Для старта",
+    "desc": "Лаконичный рабочий стол Pantheon",
+    "home": "https://elementary.io/",
+    "guide": "Загрузитесь с USB, выберите язык и раскладку. В пробном режиме проверьте устройства. В установщике заранее изучите варианты разметки. Если хотите сохранить Windows, не выбирайте очистку всего диска. После перезагрузки создайте пользователя в мастере настройки.",
+    "options": [
+      {
+        "de": "Pantheon",
+        "url": "https://elementary.io/",
+        "hash": "bda93040d08c05911fb159f8150bf8f4ef2db6567ef6e2acd197cb6f395d3446",
+        "filename": "elementaryos-8.1-stable-amd64.20260219.iso"
+      }
+    ]
+  }
+]
