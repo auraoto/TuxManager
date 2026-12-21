@@ -98,7 +98,12 @@ void btrfsTests() {
     }
 }
 void localTests() {
-    test(catalog.size() == 17 && docs.size() >= 19, "catalog and reference URLs");
+    test(useEnglish && englishPreferred(), "English on first launch");
+    setLanguage(false);
+    test(!useEnglish && !englishPreferred(), "Russian preference persists");
+    setLanguage(true);
+    test(useEnglish && englishPreferred(), "English preference restored");
+    test(catalog.size() == 18 && docs.size() >= 20, "catalog and reference URLs");
     set<string> urls;
     for (auto& d : catalog) {
         require(docs.contains(d.at("id").get<string>()), "No docs");
@@ -112,7 +117,7 @@ void localTests() {
                     "bad digest");
         }
     }
-    test(urls.size() == 37, "distinct ISO endpoints");
+    test(urls.size() == 55, "distinct ISO endpoints");
     test(sha("abc") == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad", "SHA256");
     Hash hash(128);
     hash.add("abc", 3);
@@ -153,9 +158,13 @@ void localTests() {
     test(results.size() == 2, "Russian query retrieves distro + kernel");
     if (getenv("TUX_TEST_PORT")) {
         c.base = string("http://127.0.0.1:") + getenv("TUX_TEST_PORT") + "/v1";
+        useEnglish = false;
         auto answer = assistant::ask(c, "ubu", 0, true, "Разметка разделов и параметры ядра", J::array());
         test(answer.at("text") == "fixture answer" && answer.at("sources").size() == 2,
              "chat completions POST with context");
+        useEnglish = true;
+        auto en = assistant::ask(c, "ubu", 0, true, "partition kernel", J::array());
+        test(en.at("text") == "fixture answer", "English assistant prompt and guide");
     }
     input = Handle{};
     fixtures();
@@ -286,7 +295,8 @@ void testBroker() {
 int main(int argc, char** argv) {
     SetConsoleOutputCP(CP_UTF8);
     initData();
-    if (argc == 3 && string(argv[1]) == "--reader") {
+    if ((argc == 3 || argc == 4) && string(argv[1]) == "--reader") {
+        useEnglish = argc == 4 && string(argv[3]) == "--en";
         try {
             return broker::run(L"--reader", wide(argv[2]));
         } catch (...) {

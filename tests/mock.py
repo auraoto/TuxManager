@@ -12,7 +12,11 @@ class Chat(http.server.BaseHTTPRequestHandler):
         assert "Ubuntu" in data["messages"][0]["content"]
         assert "GNOME" in data["messages"][0]["content"]
         ctx = json.loads(data["messages"][-1]["content"])
-        assert len(ctx["reference_material"]) == 2
+        if ctx["question"] == "partition kernel":
+            assert "Answer in English" in data["messages"][0]["content"]
+            assert "Select Try or Install" in data["messages"][0]["content"]
+        else:
+            assert len(ctx["reference_material"]) == 2
         reply = json.dumps(
             {"choices": [{"message": {"content": "fixture answer"}}]}
         ).encode()

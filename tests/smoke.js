@@ -8,8 +8,11 @@ async function snap(label) {
 }
 async function test() {
   for (let i = 0; i < 80 && !catalog.length; i++) await wait(100);
-  if (catalog.length !== 17) throw Error('catalog not ready');
-  if (!$('#found').textContent.startsWith('17 ')) throw Error('catalog count');
+  if (catalog.length !== 18) throw Error('catalog not ready');
+  if (!english || document.documentElement.lang !== 'en' || $('h1').textContent !== 'Linux catalog')
+    throw Error('Expected English on first launch');
+  $('[lang="ru"][data-a="language"]').click();
+  if (!$('#found').textContent.startsWith('18 ')) throw Error('catalog count');
   await snap('catalog');
   for (const [term, key] of [['ZorinOS', 'zorin'], ['ElementaryOS', 'elementary'], ['Gentoo', 'gentoo'], ['opensuse', 'suse']]) {
     $('#search').value = term;
@@ -56,7 +59,27 @@ async function test() {
     }
   }
   if (document.querySelectorAll('.card .logo > :is(img,svg)').length !== catalog.length) throw Error('missing logos');
-  await snap('elementary');
+  await snap('artix');
+  $('[data-a="language"][lang="en"]').click();
+  if (!english || id !== 'artix' || document.documentElement.lang !== 'en') throw Error('language');
+  function checkEnglish() {
+    const text = document.body.innerText + Array.from(main.querySelectorAll('[placeholder]')).map(el => el.placeholder).join(' ');
+    const match = text.match(/[а-яё]+/i);
+    if (match) throw Error(`Untranslated ${page} ${match[0]}`);
+  }
+  for (const d of catalog) {
+    $(`.card[data-id="${d.id}"]`).click();
+    checkEnglish();
+    if (/[а-яё]/i.test(JSON.stringify(plan()) + $('#environment').textContent)) throw Error('plan ' + d.id);
+  }
+  await snap('english');
+  for (const pageName of ['guide', 'usb', 'ai', 'files', 'settings']) {
+    render(pageName);
+    checkEnglish();
+  }
+  $('#model').value = 'demo';
+  $('[data-a="language"][lang="ru"]').click();
+  if (english || $('#model').value !== 'demo') throw Error('language reset');
   render('guide');
   await snap('guide');
   render('usb');
@@ -104,6 +127,7 @@ async function test() {
   send('smoke', { label: 'compact' });
   render('catalog');
   await snap('narrow');
+  $('[lang="en"][data-a="language"]').click();
   send('smoke', { label: 'end' });
 }
 test().catch((e) =>

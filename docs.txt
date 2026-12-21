@@ -15,5 +15,6 @@ suse https://agama-project.github.io/docs/overview/webui
 zorin https://help.zorin.com/docs/getting-started/install-zorin-os/
 gentoo https://wiki.gentoo.org/wiki/Handbook:AMD64/Installation/Media
 elementary https://elementary.io/docs/installation
+artix https://artixlinux.org/faq.php
 kernel https://docs.kernel.org/admin-guide/kernel-parameters.html
 kernel2 https://docs.kernel.org/admin-guide/initrd.html

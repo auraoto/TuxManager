@@ -1,108 +1,99 @@
-# Tux Manager 1.0
+# Tux Manager 1.1
 
-Русскоязычное приложение для Windows 10/11 x64 на C++20 и WebView2. Позволяет подобрать Linux, скачать и проверить официальный ISO, подготовить USB, сохранить план установки и читать файлы Linux из Windows.
+**English** · [Русский](README.ru.md)
 
-![Каталог Tux Manager](preview.png)
+Tux Manager is a C++20 and WebView2 application for Windows 10 and 11 x64. Choose a Linux distribution, verify its ISO, write a bootable USB drive and save an installation plan. You can also browse Linux files from Windows in read-only mode.
 
-## Исходный код
+![Tux Manager showing Artix Linux](preview.png)
 
-Точка входа — [src/main.cpp](src/main.cpp). Модули приложения находятся в `src/`, интерфейс WebView2 в `ui/`, каталог дистрибутивов в `catalog.json`. В `tests/ext-fixtures.zip` лежат только тестовые образы файловых систем ext2, ext3 и ext4.
+## Quick start
 
-## Запуск
+If you downloaded the source from GitHub, [build the application](#build-and-test) first. If you have the portable ZIP, extract it to an internal drive. Keep `Tux Manager.exe` and the x64 `WebView2Loader.dll` in the same folder and run the EXE normally. The app embeds the catalog, documentation URLs and interface. Keep `THIRD-PARTY.txt` with distributions of the application.
 
-Для запуска из папки нужны два файла рядом друг с другом — `Tux Manager.exe` и `WebView2Loader.dll` (x64). Интерфейс, каталог, значки и список адресов документации встроены в EXE. Для распространения готовой сборки сохраните файл `THIRD-PARTY.txt` с лицензиями зависимостей.
+Install the [Microsoft Edge WebView2 Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) for x64 if it is missing. The application is unsigned.
 
-Если вы скачали исходный код с GitHub, сначала [соберите приложение](#сборка-и-тестирование). Готовые файлы появятся в `dist`.
+English is the default language. Use **EN** or **RU** above Settings in the sidebar. The app remembers your choice for the interface, exported plan and assistant replies. Documentation excerpts keep their original language. Disable animations in **Settings → Interface** or in Windows.
 
-Распакуйте `Tux-Manager-win64.zip` в отдельную папку на внутреннем диске. Запустите **Tux Manager.exe** обычным способом. Файл **WebView2Loader.dll** должен лежать рядом с EXE. Не запускайте программу с флешки, которую собираетесь перезаписать.
+## Create installation media
 
-Если компонента браузера нет, установите [Microsoft Edge WebView2 Runtime Evergreen x64](https://developer.microsoft.com/microsoft-edge/webview2/). [Как распространяется WebView2](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution). Приложение не подписано сертификатом издателя.
+1. In **Catalog**, choose a distribution and desktop. **Help me choose** suggests a starting point. Press Ctrl+K to search by name, version or desktop.
+2. Select **Check for updates** to refresh the selected ISO URL and hash for this session. The embedded catalog was checked on 21 December 2026. Updates track Ubuntu 26.04 LTS and NixOS 26.11 within those branches. Bazzite also refreshes its Stable checksum at download time. Changes to upstream pages may require an app update.
+3. Choose **Download ISO** and save under a new filename on an internal drive. The app uses HTTPS and project servers or listed mirrors. It checks SHA-256 or SHA-512 before renaming the temporary file. **Open ISO** checks an existing file against the selected edition. If verification fails, check the project website and refresh the release. Downloads cannot resume. The app does not independently verify PGP signatures.
+4. **Writing erases all data and partitions on the selected USB drive.** Back it up first. Never run the app from the target drive. Under **Write USB**, refresh the device list and check the disk number, model and capacity. Type the displayed confirmation, approve the Windows elevation prompt and review the final erase warning. The helper rechecks the image before writing.
+5. Keep the drive connected until readback verification finishes. Decline any Windows formatting prompt. Save the **Installation** plan as TXT and keep it available on another device before restarting.
+6. Back up important files and keep a separate copy of the BitLocker recovery key if applicable. Boot the USB drive using the firmware boot menu. The distribution installer handles partitioning and bootloader setup. Review all changes before committing them.
 
-В разделе «Настройки» → «Интерфейс» можно отключить анимации переходов, карточек, логотипов и диалогов. Выбор сохраняется при перезапуске. Если в Windows отключены эффекты анимации, Tux Manager также их отключит.
+Only removable USB drives are eligible. Windows may identify some flash drives and external SSDs as fixed. The writer excludes disks containing Windows, the application or the ISO. It refuses ambiguous or incompatible devices. Close applications using the USB drive if a volume cannot be locked. Boot support depends on firmware, Secure Boot and the ISO.
 
-## От выбора системы до загрузки
+## x86-64 catalog
 
-1. В «Каталоге» выберите дистрибутив и окружение. Кнопка «Что выбрать?» подскажет подходящие варианты. Поиск работает по названию, версии и окружению, сочетание Ctrl+K переводит фокус в строку поиска.
-2. «Проверить выпуск» обновляет ссылку и хеш для выбранной редакции на время текущего сеанса. Для Ubuntu проверяется ветка 26.04 LTS, для NixOS ветка 26.11. При смене структуры сайта может потребоваться обновление программы. Исходный каталог зафиксирован 20 декабря 2026 года. У Bazzite сверка с опубликованной суммой Stable выполняется и при загрузке.
-3. «Скачать ISO» загружает файл по HTTPS с сайта проекта или его зеркала. Сохраняйте на внутренний диск под новым именем. ISO может занимать более 4 ГиБ. После загрузки программа проверит SHA-256 или SHA-512 и переименует временный файл. «Открыть ISO» проверяет существующий файл для выбранного выпуска. Пользовательские сборки с другим хешем не допускаются.
-4. На странице «Запись USB» подключите съёмную флешку и обновите список. Сверьте номер, модель и объём. Скопируйте всё нужное на другой носитель. **Запись уничтожит разметку и данные выбранного накопителя.** Введите показанную фразу с номером диска. Windows запросит права для отдельного процесса. После повторной проверки ISO подтвердите стирание в системном окне.
-5. Не отключайте носитель до завершения записи и обратного чтения. Если Windows предложит отформатировать раздел Linux, откажитесь. Откройте «Установка» и сохраните план в TXT. Перенесите его на телефон или другой компьютер перед перезагрузкой.
-6. Сделайте резервную копию данных, проверьте наличие ключа восстановления BitLocker при использовании шифрования и следуйте документации выбранного проекта. Откройте загрузочное меню ПК и выберите USB. Разметка и установка Linux выполняются в штатном установщике дистрибутива. Tux Manager не меняет загрузчик и не разбивает системный диск из Windows.
+The catalog covers **18 distributions, 87 selections and 55 unique ISOs**. Some choices share an image. Repeat your choice in the installer when prompted. Some installers require internet access.
 
-При несовпадении суммы не используйте файл. Снова проверьте выпуск и доступность образа на официальном сайте. Хеши позволяют проверить совпадение с опубликованными данными. Программа не выполняет независимую проверку PGP-подписей. Возобновление прерванной загрузки не реализовано.
-
-В списке USB отображаются только устройства с шиной USB и признаком RemovableMedia. Внешние SSD и некоторые флешки с признаком Fixed будут скрыты. Запись блокируется для дисков с Windows, приложением или исходным образом, неоднозначной идентификацией и неподходящим размером. Если не удаётся заблокировать том, закройте использующие его программы. Поддержка загрузки зависит также от прошивки, Secure Boot и самого ISO.
-
-## Каталог x86-64
-
-| Проект | Как выбирается окружение |
+| Distribution | Desktop or installer choice |
 |---|---|
-| [Arch Linux](https://archlinux.org/download/) | Один ISO. Переключатель меняет план между [archinstall](https://archinstall.archlinux.page/installing/guided.html) и [ручной установкой](https://wiki.archlinux.org/title/Installation_guide). Официальный ISO сохраняется без изменений. |
-| [Ubuntu](https://ubuntu.com/download/desktop) | Ubuntu, Kubuntu или Xubuntu |
-| [Debian](https://www.debian.org/distrib/) | Netinst, повторите выбор в списке программ |
-| [Linux Mint](https://linuxmint.com/download.php) | Cinnamon, MATE или Xfce |
-| [CachyOS](https://cachyos.org/download/) | Выбор в установщике Desktop |
-| [Fedora](https://fedoraproject.org/) | Workstation, KDE или отдельный Spin |
-| [Nobara](https://nobaraproject.org/download.html) | Выбор в установщике Desktop |
-| [Void Linux](https://voidlinux.org/download/) | Xfce или Base с glibc |
-| [NixOS](https://nixos.org/download/) | Графический установщик |
-| [Kali Linux](https://www.kali.org/get-kali/) | Выбор программ в установщике |
-| [Manjaro](https://manjaro.org/products/download/x86/) | KDE, Xfce или GNOME |
-| [Bazzite](https://bazzite.gg/) | KDE или GNOME с выбором GPU для настольного ПК |
-| [EndeavourOS](https://endeavouros.com/download/) | Выбор при сетевой установке |
-| [openSUSE Leap](https://get.opensuse.org/leap/) | Автономный или сетевой образ. Выберите KDE Plasma, GNOME или Xfce в Agama |
-| [Zorin OS](https://zorin.com/os/download/) | Core и Education с GNOME, Lite с Xfce. [Контрольные суммы проекта](https://help.zorin.com/docs/getting-started/check-the-integrity-of-your-copy-of-zorin-os/) |
-| [Gentoo](https://www.gentoo.org/downloads/) | LiveGUI с KDE Plasma или Minimal с консолью. Окружение установленной системы настраивается отдельно по [Gentoo Handbook](https://wiki.gentoo.org/wiki/Handbook:AMD64/Installation/Media) |
-| [elementary OS](https://elementary.io/) | Pantheon. Временная ссылка запрашивается перед загрузкой, [сумма проверяется по инструкции проекта](https://elementary.io/docs/installation) |
-
-Всего 17 дистрибутивов, 69 вариантов и 37 разных ISO в исходном каталоге. У некоторых систем общий ISO, поэтому выбор в приложении сохраняется в инструкции и контексте помощника, а в установщике его нужно повторить. Для некоторых вариантов нужен интернет.
+| [Arch Linux](https://archlinux.org/download/) | Use the bundled [archinstall](https://archinstall.archlinux.page/installing/guided.html) or the [manual guide](https://wiki.archlinux.org/title/Installation_guide). Both use the same unmodified ISO. |
+| [Ubuntu](https://ubuntu.com/download/desktop) | Ubuntu, Kubuntu or Xubuntu |
+| [Debian](https://www.debian.org/distrib/) | Netinst. Select your desktop again under Software selection. |
+| [Linux Mint](https://linuxmint.com/download.php) | Cinnamon, MATE or Xfce |
+| [CachyOS](https://cachyos.org/download/) | Choose a desktop in the online installer. |
+| [Fedora](https://fedoraproject.org/) | Workstation, KDE or a Spin |
+| [Nobara](https://nobaraproject.org/download.html) | Choose a desktop in the Desktop installer. |
+| [Void Linux](https://voidlinux.org/download/) | Xfce or Base with glibc |
+| [NixOS](https://nixos.org/download/) | Graphical installer |
+| [Kali Linux](https://www.kali.org/get-kali/) | Select your desktop during software selection. |
+| [Manjaro](https://manjaro.org/products/download/x86/) | KDE, Xfce or GNOME |
+| [Bazzite](https://bazzite.gg/) | KDE or GNOME with GPU selection for desktop PCs |
+| [EndeavourOS](https://endeavouros.com/download/) | Select a desktop during online installation. |
+| [openSUSE Leap](https://get.opensuse.org/leap/) | Offline or network image. Choose KDE Plasma, GNOME or Xfce in Agama. |
+| [Zorin OS](https://zorin.com/os/download/) | Core and Education with GNOME, Lite with Xfce. [Official checksums](https://help.zorin.com/docs/getting-started/check-the-integrity-of-your-copy-of-zorin-os/) |
+| [Gentoo](https://www.gentoo.org/downloads/) | LiveGUI with KDE Plasma or Minimal with a console. Set up the installed desktop separately using the [AMD64 Handbook](https://wiki.gentoo.org/wiki/Handbook:AMD64/Installation/Media). |
+| [elementary OS](https://elementary.io/) | Pantheon. The app requests a temporary download link and checks the hash from the [installation guide](https://elementary.io/docs/installation). |
+| [Artix Linux](https://artixlinux.org/download.php) | Xfce, Cinnamon, LXDE, LXQt, MATE or KDE Plasma with OpenRC or dinit. Community GTK and Qt use OpenRC. For manual installation, choose Base with OpenRC, dinit, runit or s6. [Installation guide](https://wiki.artixlinux.org/Main/Installation) · [FAQ](https://artixlinux.org/faq.php) |
 
 ## Tux Assistant
 
-В «Настройках» задайте Base URL вашего OpenAI-совместимого API, идентификатор модели и ключ. Например, для локального сервера подойдёт `http://127.0.0.1:1234/v1`, если он действительно работает по этому адресу. Программа добавляет `/chat/completions`. Используется обычный ответ без SSE, заголовок Bearer добавляется при наличии ключа. Для удалённого сервера нужен HTTPS. При смене Base URL старый ключ автоматически не переносится.
+In **Settings**, enter an OpenAI-compatible Base URL, model ID and optional key. A local example is `http://127.0.0.1:1234/v1` if your server listens there. The app appends `/chat/completions`, requests a non-streaming response and sends a Bearer token if provided. Remote endpoints require HTTPS. Enter the key again when changing the Base URL.
 
-При запуске Tux Manager строит локальный индекс из 19 выбранных руководств по дистрибутивам и ядру. Кеш обновляется при запуске после семи дней или вручную. Источники перечислены в [docs.txt](docs.txt). Это поиск с дополнением контекста модели (RAG). Веса модели не дообучаются. В Tux Assistant → «Документация» можно искать без API, в том числе офлайн после первой индексации. Исходные фрагменты в основном англоязычные. Для части русских терминов используется англоязычный словарь.
+At startup the app indexes [20 distribution and kernel sources](docs.txt). It refreshes cached documents after seven days or on demand. **Tux Assistant → Documentation** searches locally without an API, including offline after indexing. The assistant uses retrieved passages as context and does not train model weights.
 
-При отправке вопроса провайдер получит текст запроса, до шести предыдущих сообщений чата, сведения о выбранной системе, окружении и режиме Arch, встроенную подсказку и до пяти фрагментов документации. Содержимое открытых Linux-файлов и список дисков в запрос не попадают. Проверяйте ответы ИИ, особенно перед операциями с дисками. Помощник не исполняет команды.
+The provider receives your question, up to six prior messages, the selected distribution and desktop, installation context and up to five passages. The app excludes disk lists and files opened in the Linux browser. Keep secrets out of chat. The assistant cannot run commands. Verify advice before modifying disks.
 
-Данные находятся в `%LOCALAPPDATA%\TuxManager`. Настройки API хранятся в `api.dat` с защитой [Windows DPAPI](https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptprotectdata) для текущего пользователя. Ключ можно удалить в «Настройках». Файл `plan.json` хранит выбор системы и отметки плана. Выбор USB и разрешение на запись не запоминаются. Приложение не сохраняет историю чата в отдельный файл. При закрытом приложении можно удалить эту папку для полного сброса локального профиля.
+Settings live under `%LOCALAPPDATA%\TuxManager`. [Windows DPAPI](https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptprotectdata) protects `api.dat` for the current Windows user. Remove API settings from Settings. The app saves the distribution and checklist in `plan.json`. It does not persist USB selection, consent to erase or a separate chat log. To reset the local profile, close the app and remove its data folder.
 
-## Чтение файлов Linux
+## Linux files
 
-В «Файлах Linux» нажмите «Найти разделы». Для доступа к физическому диску Windows потребует повышение прав и отдельное подтверждение. Работайте только со своими дисками или с разрешения владельца. Права пользователей Linux при чтении из Windows не применяются. Предварительно корректно выключите Linux. Не используйте диски активной виртуальной машины.
+Shut Linux down cleanly first. Use only your own drives or drives you have permission to access. Linux user permissions do not apply. Avoid disks in use by a virtual machine and untrusted images.
 
-Откройте раздел и папку. Нажмите имя файла для предварительного просмотра до 64 КиБ текста UTF-8. «Сохранить» копирует один обычный файл в выбранное место Windows без перезаписи существующих файлов. Для больших каталогов показаны первые 1000 совпадений, используйте поиск. Файл образа одного раздела можно открыть отдельно без администратора. Образы целого диска с GPT/MBR, VHDX и ISO для этого режима не подходят.
+Choose **Linux files → Find partitions**. Physical access requires elevation and confirmation. Browse a partition, preview up to 64 KiB of UTF-8 text or save one regular file to a new Windows path. Search to narrow directories with more than 1,000 matches. A single partition image opens without elevation. Whole GPT/MBR disks, VHDX and installation ISOs are unsuitable for image mode.
 
-- ext2, ext3, ext4 с блоками 1–4 КиБ, обычными указателями и extents. Некоторые дополнительные возможности, в том числе inline data и bigalloc, не поддерживаются.
-- Однодисковый Btrfs с CRC32C и профилями SINGLE и DUP. Читаются подтома, обычные и сжатые файлы Zstd, zlib, LZO. Проверяется CRC метаданных. Полной проверки контрольных сумм файловых данных нет.
-- Нет поддержки LUKS, LVM, многодисковых конфигураций, воспроизведения журнала, перехода по ссылкам и чтения специальных файлов. Поиск ограничен номерами физических дисков 0–63.
-- Чтение разделов не устанавливает драйвер и не присваивает букву диска. Открываются только дескрипторы для чтения. Утилита не предназначена для восстановления повреждённых файловых систем. Не открывайте недоверенные образы.
+- [ext2/3/4](https://docs.kernel.org/filesystems/ext4/index.html) with 1–4 KiB blocks, traditional pointers and extents. Inline data and bigalloc are unsupported.
+- [Btrfs](https://btrfs.readthedocs.io/en/stable/dev/On-disk-format.html) on one device with CRC32C and SINGLE or DUP profiles. Supports subvolumes and Zstd, zlib and LZO compression. Verifies metadata CRCs without full file-data checksum coverage.
+- No LUKS, LVM, multi-device volumes, journal replay, links or special files. Discovery scans physical disks 0–63.
+- The browser opens read-only handles without a driver or drive letter. It is not a recovery tool.
 
-## Сборка и тестирование
+## Build and test
 
-На Windows x64 установите Python 3.10+ и LLVM-MinGW для x86-64 с поддержкой C++20. В PATH нужны `g++`, `gcc` и `windres` из LLVM-MinGW. Заголовок WebView2 и исходники библиотек включены. При первой сборке нужен интернет для загрузки WebView2Loader.dll из официального пакета Microsoft.Web.WebView2 версии 1.0.2903.40 с NuGet. Сборщик проверяет SHA-256 файла. Установка npm-пакетов не нужна.
+The entry point is [src/main.cpp](src/main.cpp). Native modules live in `src/`, WebView2 assets in `ui/` and release metadata in `catalog.json`. `tests/ext-fixtures.zip` contains only ext2, ext3 and ext4 test images.
+
+Use Python 3.10+ and x86-64 LLVM-MinGW with C++20 on Windows. Put `g++`, `gcc` and `windres` on PATH. The first build downloads the x64 loader from [Microsoft.Web.WebView2 1.0.2903.40](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.2903.40) and checks its SHA-256. The header and other dependency sources are included. No npm installation is required.
 
 ```powershell
 python build.py
 python build.py --test
 python build.py --smoke
+python package.py
 ```
 
-После успешной сборки `python package.py` создаёт архивы приложения и исходников в `dist`.
+The build produces the EXE and DLL in `dist`. Local tests use a mock API, temporary files, partition images and a non-elevated helper. The WebView2 smoke test exercises both languages, desktop selection, animations and file previews. Screenshots go to `build`. The packaging script creates portable and source ZIPs plus `SHA256SUMS.txt` in `dist`.
 
-Первая команда собирает `dist\Tux Manager.exe` и копирует DLL. Вторая запускает тесты с локальной заглушкой API, временными файлами, образами ext и отдельным тестовым процессом без повышения прав. Третья проверяет взаимодействие WebView2 и C++, переключение окружений, анимации и чтение файла. Снимки тестового интерфейса остаются в `build`.
+Set any of these environment variables to `1` before running `python build.py --test` to enable network checks.
 
-Дополнительные сетевые проверки включаются переменными окружения перед `python build.py --test`. Используйте значение `1`. При необходимости запускайте в отдельном сеансе PowerShell.
-
-| Переменная | Проверка |
+| Variable | Check |
 |---|---|
-| TUX_TEST_BTRFS | Загружает три тестовых образа [dissect.btrfs](https://github.com/fox-it/dissect.btrfs/tree/ec8ea57c6036b41196b31d94e3c71fe8dd49afd7/tests) с проверкой SHA-256 архивов |
-| TUX_TEST_WEB | Индексирует все руководства и проверяет сетевую загрузку, отмену и ошибку хеша |
-| TUX_TEST_RELEASES | Сверяет источники обновления выпусков с каталогом |
-| TUX_TEST_PROBE | Читает начало каждого ISO для проверки сигнатуры ISO9660 |
-| TUX_TEST_ISO | Полностью скачивает Debian netinst и имитирует запись во временный файл. Нужно около 2 ГиБ свободного места |
+| `TUX_TEST_BTRFS` | Fetch three [dissect.btrfs fixtures](https://github.com/fox-it/dissect.btrfs/tree/ec8ea57c6036b41196b31d94e3c71fe8dd49afd7/tests) and verify archive hashes. |
+| `TUX_TEST_WEB` | Index documentation and test HTTPS downloads, cancellation and hash mismatch handling. |
+| `TUX_TEST_RELEASES` | Compare the catalog with upstream release metadata. |
+| `TUX_TEST_PROBE` | Read the start of each ISO and check its ISO9660 signature. |
+| `TUX_TEST_ISO` | Download Debian netinst and simulate a write to a file. Allow about 2 GiB of free space. |
 
-Ни один из этих тестов не записывает физический накопитель. Подготовка флешки, реальная загрузка с неё, доступ к физическим разделам через UAC и работа с конкретным внешним ИИ-провайдером требуют отдельной проверки на целевом компьютере.
-
-Реализация чтения опирается на [описание ext4](https://docs.kernel.org/filesystems/ext4/index.html) и [формат Btrfs](https://btrfs.readthedocs.io/en/stable/dev/On-disk-format.html). Сведения о сторонних компонентах приведены в THIRD-PARTY.txt.
-
+Tests never write to physical drives. Real USB booting, elevated physical partition access and external AI providers require separate validation. See [third-party notices](THIRD-PARTY.txt).

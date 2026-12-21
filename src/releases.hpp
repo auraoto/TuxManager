@@ -4,7 +4,10 @@
 // Parse only project-controlled release pages. Never accept a mirror URL from
 // the web UI or follow arbitrary links found in a fetched document.
 namespace releases {
-const string bad = "Не удалось распознать выпуск. Проверьте официальный сайт проекта.";
+const char* bad() {
+    return localize("Не удалось распознать выпуск. Проверьте официальный сайт проекта.",
+                    "Could not identify the release. Check the official project website.");
+}
 string match(const string& body, const string& pattern, size_t group = 1, bool last = false) {
     regex re(pattern);
     string s;
@@ -13,7 +16,7 @@ string match(const string& body, const string& pattern, size_t group = 1, bool l
         if (!last)
             break;
     }
-    require(!s.empty(), bad);
+    require(!s.empty(), bad());
     return s;
 }
 string parent(string url) {
@@ -31,7 +34,8 @@ string lookup(const string& sums, const string& name, size_t count = 64) {
                 c += 'a' - 'A';
         return h;
     }
-    throw runtime_error("В официальном списке контрольных сумм нет подходящего файла");
+    throw runtime_error(localize("В официальном списке контрольных сумм нет подходящего файла",
+                                 "No matching file in the official checksum list"));
 }
 string gentooDigest(const string& text, const string& name) {
     // Gentoo .DIGESTS can list BLAKE2b first. Both digests have 128 digits.
@@ -50,7 +54,8 @@ string gentooDigest(const string& text, const string& name) {
         }
         sha512 = line == "# SHA512 HASH";
     }
-    throw runtime_error("Для выбранного образа Gentoo не найден SHA-512");
+    throw runtime_error(localize("Для выбранного образа Gentoo не найден SHA-512",
+                                 "No SHA-512 found for the selected Gentoo image"));
 }
 J latest(string id, size_t index) {
     auto& d = distro(id);
@@ -112,7 +117,7 @@ J latest(string id, size_t index) {
             version = ver;
             hash = v.at("sha256");
         }
-        require(highest > 0, bad);
+        require(highest > 0, bad());
     } else if (id == "nob") {
         name = match(page(), R"((Nobara-[0-9]{2}-Desktop-[0-9-]{10}\.iso)\.sha256sum)");
         version = name.substr(7, 2);
@@ -130,7 +135,7 @@ J latest(string id, size_t index) {
             html,
             R"((/nixos/26\.11/nixos-26\.11\.[0-9a-f.]{5,44}/nixos-graphical-26\.11\.[0-9a-f.]{5,44}-x86_64-linux\.iso))");
         auto start = html.find(path), end = html.find("</tr>", start);
-        require(end != string::npos, bad);
+        require(end != string::npos, bad());
         hash = match(html.substr(start, end - start), "<tt>([0-9a-f]{64})</tt>");
         url = "https://releases.nixos.org" + path;
     } else if (id == "kali") {
@@ -172,7 +177,7 @@ J latest(string id, size_t index) {
         auto manifest = fetch(prefix + "latest-" + flavor + ".txt", 16384);
         auto stamp = match(manifest, "([0-9]{8}T[0-9]{6}Z)/" + flavor + "-");
         name = flavor + "-" + stamp + ".iso";
-        require(manifest.find(stamp + "/" + name + " ") != string::npos, bad);
+        require(manifest.find(stamp + "/" + name + " ") != string::npos, bad());
         base = prefix + stamp + "/";
         hash = gentooDigest(fetch(base + name + ".DIGESTS", 65536), name);
         version = stamp.substr(0, 4) + "." + stamp.substr(4, 2) + "." + stamp.substr(6, 2);
@@ -187,6 +192,13 @@ J latest(string id, size_t index) {
         hash = row.substr(row.size() - 64);
         o["filename"] = name;
         url = old;
+    } else if (id == "artix") {
+        auto html = page();
+        auto flavor = match(name, R"(^(artix-[a-z0-9-]+-)[0-9]{8}-x86_64\.iso$)");
+        auto stamp = match(html, "/iso/" + flavor + R"(([0-9]{8})-x86_64\.iso")");
+        name = flavor + stamp + "-x86_64.iso";
+        hash = match(html, "([a-f0-9]{64})[ \\t]+" + flavor + stamp + R"(-x86_64\.iso(?:\s|<))");
+        version = stamp.substr(0, 4) + "." + stamp.substr(4, 2) + "." + stamp.substr(6, 2);
     } else if (id == "eos") {
         name = match(
             page(),
@@ -202,10 +214,10 @@ J latest(string id, size_t index) {
                 url.find("..") == string::npos &&
                 url.find_first_not_of(
                     "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/:._-") == string::npos,
-            bad);
+            bad());
     require(hash.size() == o.at("hash").get_ref<const string&>().size() &&
                 hash.find_first_not_of("abcdef0123456789") == string::npos,
-            bad);
+            bad());
     o["url"] = url;
     o["hash"] = hash;
     o["version"] = version;
@@ -224,6 +236,8 @@ J selected(string id, size_t index) {
     if (auto it = overrides.find(url); it != overrides.end()) {
         auto version = it->second;
         version["de"] = o.at("de");
+        if (o.contains("deEn"))
+            version["deEn"] = o.at("deEn");
         return version;
     }
     return o;

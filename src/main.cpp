@@ -97,8 +97,10 @@ LRESULT CALLBACK procedure(HWND h, UINT m, WPARAM wp, LPARAM lp) {
     }
     case WM_CLOSE:
         if (busy) {
-            MessageBoxW(h, L"Дождитесь завершения операции или отмените загрузку.", L"Tux Manager",
-                        MB_ICONINFORMATION);
+            MessageBoxW(h,
+                        localize(L"Дождитесь завершения операции или отмените загрузку.",
+                                 L"Wait for the current operation to finish or cancel the download."),
+                        L"Tux Manager", MB_ICONINFORMATION);
             return 0;
         }
         DestroyWindow(h);
@@ -110,9 +112,10 @@ LRESULT CALLBACK procedure(HWND h, UINT m, WPARAM wp, LPARAM lp) {
     return DefWindowProcW(h, m, wp, lp);
 }
 void webReady(HRESULT hr, ICoreWebView2Controller* c) {
-    require(SUCCEEDED(hr) && c, "Не удалось создать контроллер WebView2");
+    require(SUCCEEDED(hr) && c,
+            localize("Не удалось создать контроллер WebView2", "Could not create the WebView2 controller"));
     controller = c;
-    require(SUCCEEDED(c->get_CoreWebView2(&view)), "WebView2 недоступен");
+    require(SUCCEEDED(c->get_CoreWebView2(&view)), localize("WebView2 недоступен", "WebView2 unavailable"));
     ComPtr<ICoreWebView2Settings> settings;
     view->get_Settings(&settings);
     settings->put_AreDefaultContextMenusEnabled(FALSE);
@@ -158,7 +161,7 @@ void webReady(HRESULT hr, ICoreWebView2Controller* c) {
     require(SUCCEEDED(view->add_NavigationStarting(nav.Get(), &t)) &&
                 SUCCEEDED(view->add_NewWindowRequested(popup.Get(), &t)) &&
                 SUCCEEDED(view->add_WebMessageReceived(recv.Get(), &t)),
-            "Ошибка регистрации событий WebView2");
+            localize("Ошибка регистрации событий WebView2", "Could not register WebView2 events"));
     resize();
     controller->put_IsVisible(TRUE);
     auto html = resource(101);
@@ -168,18 +171,20 @@ void webReady(HRESULT hr, ICoreWebView2Controller* c) {
         R"(<script>window.onerror=(msg,url,line)=>chrome.webview.postMessage({action:'smoke',label:'error',msg,line});</script>)");
     html += "<script>" + resource(104) + "</script>";
 #endif
-    require(SUCCEEDED(view->NavigateToString(wide(html).c_str())), "Ошибка загрузки интерфейса");
+    require(SUCCEEDED(view->NavigateToString(wide(html).c_str())),
+            localize("Ошибка загрузки интерфейса", "Could not load the interface"));
 }
 void start() {
     PWSTR folder = nullptr;
     require(SUCCEEDED(SHGetKnownFolderPath(FOLDERID_LocalAppData, KF_FLAG_CREATE, nullptr, &folder)),
-            "Нет каталога LocalAppData");
+            localize("Нет каталога LocalAppData", "LocalAppData unavailable"));
     root = fs::path(folder) / L"TuxManager";
     CoTaskMemFree(folder);
 #ifdef TUX_SMOKE
     root = exe.parent_path() / L"smoke-data";
 #endif
     fs::create_directories(root);
+    useEnglish = englishPreferred();
     Handle instance(CreateMutexW(nullptr, FALSE, L"Local\\TuxManager.Desktop.v1"));
 #ifndef TUX_SMOKE
     if (GetLastError() == ERROR_ALREADY_EXISTS) {
@@ -197,10 +202,12 @@ void start() {
     }
     HMODULE loader = LoadLibraryExW((exe.parent_path() / L"WebView2Loader.dll").c_str(), nullptr,
                                     LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_SYSTEM32);
-    require(loader != nullptr, "Положите WebView2Loader.dll рядом с Tux Manager.exe");
+    require(loader != nullptr, localize("Положите WebView2Loader.dll рядом с Tux Manager.exe",
+                                        "Place WebView2Loader.dll next to Tux Manager.exe"));
     auto create = reinterpret_cast<decltype(&CreateCoreWebView2EnvironmentWithOptions)>(
         GetProcAddress(loader, "CreateCoreWebView2EnvironmentWithOptions"));
-    require(create != nullptr, "Не подходит версия WebView2Loader.dll");
+    require(create != nullptr,
+            localize("Не подходит версия WebView2Loader.dll", "Incompatible WebView2Loader.dll version"));
     WNDCLASSW cls{};
     cls.hInstance = GetModuleHandleW(nullptr);
     cls.lpfnWndProc = procedure;
@@ -208,7 +215,7 @@ void start() {
     cls.hCursor = LoadCursorW(nullptr, IDC_ARROW);
     cls.hIcon = LoadIconW(cls.hInstance, MAKEINTRESOURCEW(1));
     cls.hbrBackground = CreateSolidBrush(RGB(16, 19, 25));
-    check(RegisterClassW(&cls) != 0, "Не удалось создать окно");
+    check(RegisterClassW(&cls) != 0, localize("Не удалось создать окно", "Could not create window"));
     RECT area;
     SystemParametersInfoW(SPI_GETWORKAREA, 0, &area, 0);
     auto dpi = GetDpiForSystem();
@@ -217,7 +224,7 @@ void start() {
     window = CreateWindowW(cls.lpszClassName, L"Tux Manager", WS_OVERLAPPEDWINDOW,
                            (area.left + area.right - width) / 2, (area.top + area.bottom - height) / 2, width,
                            height, nullptr, nullptr, cls.hInstance, nullptr);
-    check(window != nullptr, "Не удалось создать окно");
+    check(window != nullptr, localize("Не удалось создать окно", "Could not create window"));
 #ifdef TUX_SMOKE
     ShowWindow(window, SW_SHOWNOACTIVATE);
 #else
@@ -225,13 +232,16 @@ void start() {
 #endif
     auto callback = handler<ICoreWebView2CreateCoreWebView2EnvironmentCompletedHandler>(
         [](HRESULT hr, ICoreWebView2Environment* env) {
-            require(SUCCEEDED(hr) && env, "Установите Microsoft Edge WebView2 Runtime для Windows x64.");
+            require(SUCCEEDED(hr) && env,
+                    localize("Установите Microsoft Edge WebView2 Runtime для Windows x64.",
+                             "Install Microsoft Edge WebView2 Runtime for Windows x64."));
             auto callback = handler<ICoreWebView2CreateCoreWebView2ControllerCompletedHandler>(webReady);
             require(SUCCEEDED(env->CreateCoreWebView2Controller(window, callback.Get())),
-                    "Ошибка запуска WebView2");
+                    localize("Ошибка запуска WebView2", "WebView2 startup error"));
         });
     require(SUCCEEDED(create(nullptr, (root / L"WebView").c_str(), nullptr, callback.Get())),
-            "Установите Microsoft Edge WebView2 Runtime для Windows x64.");
+            localize("Установите Microsoft Edge WebView2 Runtime для Windows x64.",
+                     "Install Microsoft Edge WebView2 Runtime for Windows x64."));
     MSG msg{};
     while (GetMessageW(&msg, nullptr, 0, 0) > 0) {
         TranslateMessage(&msg);
@@ -251,10 +261,12 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, LPWSTR, int) {
     auto args = CommandLineToArgvW(GetCommandLineW(), &count);
     try {
         initData();
-        if (count == 3 && (wstring(args[1]) == L"--usb" || wstring(args[1]) == L"--reader"))
+        if ((count == 3 || count == 4) && (wstring(args[1]) == L"--usb" || wstring(args[1]) == L"--reader")) {
+            useEnglish = count == 4 && wstring(args[3]) == L"--en";
             return broker::run(args[1], args[2]);
+        }
         LocalFree(args);
-        require(SUCCEEDED(OleInitialize(nullptr)), "Ошибка COM");
+        require(SUCCEEDED(OleInitialize(nullptr)), localize("Ошибка COM", "COM error"));
         start();
         OleUninitialize();
         return 0;

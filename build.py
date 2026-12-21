@@ -63,7 +63,7 @@ for path in Path("ui/icons").iterdir():
             + '">'
         )
 for d in json.loads(read("catalog.json")):
-    assert d["icon"] in icons and d["options"]
+    assert d["icon"] in icons and d["options"] and d["guideEn"] and d["descEn"]
     for o in d["options"]:
         if d["id"] == "elementary":
             assert o["url"] == "https://elementary.io/"

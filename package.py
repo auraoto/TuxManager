@@ -44,7 +44,7 @@ for title, license_name in notices:
     s += "=" * 70 + "\n" + title + "\n\n"
     s += Path(license_name).read_text("utf8") + "\n\n"
 Path("THIRD-PARTY.txt").write_text(s, "utf8")
-docs = ["README.md", "docs.txt", "preview.png", "THIRD-PARTY.txt"]
+docs = ["README.md", "README.ru.md", "docs.txt", "preview.png", "preview-ru.png", "THIRD-PARTY.txt"]
 for name in docs:
     shutil.copyfile(name, out / name)
 binary = ["Tux Manager.exe", "WebView2Loader.dll", *docs]
@@ -66,7 +66,7 @@ for folder in ("deps", "src", "tests", "ui"):
     source += sorted(
         p
         for p in Path(folder).rglob("*")
-        if p.is_file() and p.suffix not in (".pyc", ".pdb", ".dll", ".exe", ".o") and p.name != "wv.zip"
+        if p.is_file() and "build" not in p.parts and p.suffix not in (".pyc", ".pdb", ".dll", ".exe", ".o") and p.name != "wv.zip"
     )
 portable = out / "Tux-Manager-win64.zip"
 code = out / "Tux-Manager-source.zip"

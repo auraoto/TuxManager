@@ -43,9 +43,12 @@
       {
         "de": "Без графики",
         "url": "https://geo.mirror.pkgbuild.com/iso/2026.12.01/archlinux-2026.12.01-x86_64.iso",
-        "hash": "f8afaefe7db7f33017f6b510526f565867b4482977c68e8b2d3b6471f274f468"
+        "hash": "f8afaefe7db7f33017f6b510526f565867b4482977c68e8b2d3b6471f274f468",
+        "deEn": "No desktop"
       }
-    ]
+    ],
+    "descEn": "Build a system from scratch",
+    "guideEn": "Connect to the network. Run timedatectl and lsblk in the console to check the clock and disk list. Use iwctl for Wi-Fi."
   },
   {
     "id": "ubu",
@@ -73,7 +76,9 @@
         "url": "https://cdimage.ubuntu.com/xubuntu/releases/26.04/release/xubuntu-26.04.1-desktop-amd64.iso",
         "hash": "0cd5160f72ae6b7a26be7a29248b60cbd579b9e6aa8fbd274e95264da0ade43d"
       }
-    ]
+    ],
+    "descEn": "A general-purpose desktop with long-term support",
+    "guideEn": "Select Try or Install in the boot menu. Test networking and audio in the live session. Open the installer and choose your language, keyboard layout and applications."
   },
   {
     "id": "deb",
@@ -119,9 +124,12 @@
       {
         "de": "Без графики",
         "url": "https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.8.0-amd64-netinst.iso",
-        "hash": "3770c7a54890f7574a68a8b402e553806a81d6bccfb379554caad3a9a857931e"
+        "hash": "3770c7a54890f7574a68a8b402e553806a81d6bccfb379554caad3a9a857931e",
+        "deEn": "No desktop"
       }
-    ]
+    ],
+    "descEn": "A stable base with a network installer",
+    "guideEn": "Select Graphical install, connect to the network and choose a mirror. Under Software selection, select your desktop and deselect the others. Netinst downloads packages over the network."
   },
   {
     "id": "mint",
@@ -149,7 +157,9 @@
         "url": "https://ftp.fau.de/mint/iso/stable/27/linuxmint-27-xfce-64bit.iso",
         "hash": "fe25a1fd43be35ca11634d9c4f351900d5dabc31599d89924eada674b9b8ff25"
       }
-    ]
+    ],
+    "descEn": "A familiar desktop for Windows users",
+    "guideEn": "Select Start Linux Mint. Open Install Linux Mint on the desktop. Choose a language and keyboard layout, and enable codecs if needed. Check Driver Manager after the first boot."
   },
   {
     "id": "cachy",
@@ -182,7 +192,9 @@
         "url": "https://iso.cachyos.org/desktop/261123/cachyos-desktop-linux-261123.iso",
         "hash": "bb9d4c4091ef6445e78f1a67052d9d3f22bdff2608f3b2e226bac99bb0b708ec"
       }
-    ]
+    ],
+    "descEn": "An Arch-based system optimized for modern PCs",
+    "guideEn": "Boot Live Desktop and connect to the internet. Launch the installer from CachyOS Hello, check your region and select a desktop during online installation."
   },
   {
     "id": "fed",
@@ -220,7 +232,9 @@
         "url": "https://download.fedoraproject.org/pub/fedora/linux/releases/45/Spins/x86_64/iso/Fedora-Sway-Live-45-1.4.x86_64.iso",
         "hash": "41b26951ea25552ec68bc4c5b730da6d20d0803db31974cffc3b9424ab717351"
       }
-    ]
+    ],
+    "descEn": "New technologies and up-to-date packages",
+    "guideEn": "Boot the live system, then choose Install Fedora. Set the language, time and target drive. The ISO edition determines the desktop. Complete user setup after installation."
   },
   {
     "id": "nob",
@@ -248,7 +262,9 @@
         "url": "https://nobara-images.nobaraproject.org/Nobara-44-Desktop-2026-12-11.iso",
         "hash": "a52d86db184c71b3ad8e407ee26019b12af4866f00691668213ad8c13d7542af"
       }
-    ]
+    ],
+    "descEn": "Gaming and multimedia on a Fedora base",
+    "guideEn": "Choose Desktop, connect to the network and start the installer. Select a desktop from the menu. Use the Nobara update manager after the first boot."
   },
   {
     "id": "void",
@@ -269,9 +285,12 @@
       {
         "de": "Без графики",
         "url": "https://repo-default.voidlinux.org/live/current/void-live-x86_64-20250202-base.iso",
-        "hash": "0f7439f500740f62dd18972cae448cec7d8a85032c7eb8f1bf946100d9a92161"
+        "hash": "0f7439f500740f62dd18972cae448cec7d8a85032c7eb8f1bf946100d9a92161",
+        "deEn": "No desktop"
       }
-    ]
+    ],
+    "descEn": "A lightweight system with runit and XBPS",
+    "guideEn": "In the live system, open a terminal and run sudo void-installer. Set up networking and the keyboard. Choose Local as the source to keep the packages from the image. Configure your user and bootloader."
   },
   {
     "id": "nix",
@@ -307,9 +326,12 @@
       {
         "de": "Без графики",
         "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.3145.278fc0985ac9/nixos-graphical-26.11.3145.278fc0985ac9-x86_64-linux.iso",
-        "hash": "331a44c4875fa9604679e937d6aa7009d4e9c428c55cf1e59192b00c0012134b"
+        "hash": "331a44c4875fa9604679e937d6aa7009d4e9c428c55cf1e59192b00c0012134b",
+        "deEn": "No desktop"
       }
-    ]
+    ],
+    "descEn": "Reproducible system configuration",
+    "guideEn": "Start the graphical installer and connect to the network. Choose a region, user and desktop. Save a copy of /etc/nixos/configuration.nix after installation."
   },
   {
     "id": "kali",
@@ -337,7 +359,9 @@
         "url": "https://cdimage.kali.org/kali-2026.3/kali-linux-2026.3-installer-amd64.iso",
         "hash": "db9cbed33edb45727d16911813c2434fcd1419585007884153be22a03b30ec2f"
       }
-    ]
+    ],
+    "descEn": "For information security labs",
+    "guideEn": "Choose Graphical install, configure networking and create a user. Keep one desktop under Software selection. A virtual machine is a convenient way to explore Kali."
   },
   {
     "id": "man",
@@ -365,7 +389,9 @@
         "url": "https://download.manjaro.org/gnome/26.1.0/manjaro-gnome-26.1.0-260812-linux71.iso",
         "hash": "b4c94d45c0da1992dfa9c7f3fbfd1bd5ebbdebaaa61f994660e0304357eb029f"
       }
-    ]
+    ],
+    "descEn": "A ready-to-use Arch-based desktop",
+    "guideEn": "Choose the appropriate driver mode in the boot menu. In the live session, select Launch installer. Follow the Calamares steps, create a user and review the summary."
   },
   {
     "id": "baz",
@@ -408,7 +434,9 @@
         "url": "https://download.bazzite.gg/bazzite-gnome-nvidia-stable-live-amd64.iso",
         "hash": "2ced4551af13d010fbba22cd332e3e31f99852c17eb5f1d65dc0c591b1954a0b"
       }
-    ]
+    ],
+    "descEn": "A gaming desktop for PCs",
+    "guideEn": "Check that the image matches your graphics card. Start the installer from the live session. If Secure Boot is enabled, see the Bazzite guide for key enrollment. Complete setup on first boot."
   },
   {
     "id": "eos",
@@ -451,7 +479,9 @@
         "url": "https://mirror.rznet.fr/endeavouros/iso/EndeavourOS_Titan-Nova-2026.08.15.iso",
         "hash": "3f83bd745e9d5d518bdf6fc9a24092fb5347da449a6e109c6572bf999097b8b548c4cf1848fdfb3c7c2823f558c3f5b51a127060d9c5b81b9ad89b4041bee7fa"
       }
-    ]
+    ],
+    "descEn": "Close to Arch, with the Calamares installer",
+    "guideEn": "Choose Start the Installer in Welcome. Connect to the network and select Online to choose a desktop. Check packages, language, time zone and bootloader settings."
   },
   {
     "id": "suse",
@@ -467,34 +497,42 @@
       {
         "de": "KDE Plasma · автономный",
         "url": "https://download.opensuse.org/distribution/leap/16.1/offline/Leap-16.1-offline-installer-x86_64.install.iso",
-        "hash": "c95738ba232a36eb31dfdf3e5f663beb672232410894ab04b1bfe0c7a803a622868a90fe631fc6c89418eca9ad181979b8817a52fdec3c203a9a5b7b997ba051"
+        "hash": "c95738ba232a36eb31dfdf3e5f663beb672232410894ab04b1bfe0c7a803a622868a90fe631fc6c89418eca9ad181979b8817a52fdec3c203a9a5b7b997ba051",
+        "deEn": "KDE Plasma · offline"
       },
       {
         "de": "GNOME · автономный",
         "url": "https://download.opensuse.org/distribution/leap/16.1/offline/Leap-16.1-offline-installer-x86_64.install.iso",
-        "hash": "c95738ba232a36eb31dfdf3e5f663beb672232410894ab04b1bfe0c7a803a622868a90fe631fc6c89418eca9ad181979b8817a52fdec3c203a9a5b7b997ba051"
+        "hash": "c95738ba232a36eb31dfdf3e5f663beb672232410894ab04b1bfe0c7a803a622868a90fe631fc6c89418eca9ad181979b8817a52fdec3c203a9a5b7b997ba051",
+        "deEn": "GNOME · offline"
       },
       {
         "de": "Xfce · автономный",
         "url": "https://download.opensuse.org/distribution/leap/16.1/offline/Leap-16.1-offline-installer-x86_64.install.iso",
-        "hash": "c95738ba232a36eb31dfdf3e5f663beb672232410894ab04b1bfe0c7a803a622868a90fe631fc6c89418eca9ad181979b8817a52fdec3c203a9a5b7b997ba051"
+        "hash": "c95738ba232a36eb31dfdf3e5f663beb672232410894ab04b1bfe0c7a803a622868a90fe631fc6c89418eca9ad181979b8817a52fdec3c203a9a5b7b997ba051",
+        "deEn": "Xfce · offline"
       },
       {
         "de": "KDE Plasma · сетевой",
         "url": "https://download.opensuse.org/distribution/leap/16.1/offline/Leap-16.1-online-installer-x86_64.install.iso",
-        "hash": "dd3605a3be177497d71b998bb608d7a276717f0f6670f53a6047067c9551cc665f38430e8e72b6ad5f6e181f0f9294502209991da738d04547a1a32a68471f89"
+        "hash": "dd3605a3be177497d71b998bb608d7a276717f0f6670f53a6047067c9551cc665f38430e8e72b6ad5f6e181f0f9294502209991da738d04547a1a32a68471f89",
+        "deEn": "KDE Plasma · network"
       },
       {
         "de": "GNOME · сетевой",
         "url": "https://download.opensuse.org/distribution/leap/16.1/offline/Leap-16.1-online-installer-x86_64.install.iso",
-        "hash": "dd3605a3be177497d71b998bb608d7a276717f0f6670f53a6047067c9551cc665f38430e8e72b6ad5f6e181f0f9294502209991da738d04547a1a32a68471f89"
+        "hash": "dd3605a3be177497d71b998bb608d7a276717f0f6670f53a6047067c9551cc665f38430e8e72b6ad5f6e181f0f9294502209991da738d04547a1a32a68471f89",
+        "deEn": "GNOME · network"
       },
       {
         "de": "Xfce · сетевой",
         "url": "https://download.opensuse.org/distribution/leap/16.1/offline/Leap-16.1-online-installer-x86_64.install.iso",
-        "hash": "dd3605a3be177497d71b998bb608d7a276717f0f6670f53a6047067c9551cc665f38430e8e72b6ad5f6e181f0f9294502209991da738d04547a1a32a68471f89"
+        "hash": "dd3605a3be177497d71b998bb608d7a276717f0f6670f53a6047067c9551cc665f38430e8e72b6ad5f6e181f0f9294502209991da738d04547a1a32a68471f89",
+        "deEn": "Xfce · network"
       }
-    ]
+    ],
+    "descEn": "Stable Leap release with the Agama installer",
+    "guideEn": "Open Agama and select openSUSE Leap. Connect to the internet first if using the network ISO. Select your desktop under Software, configure your user and review the summary before installing."
   },
   {
     "id": "zorin",
@@ -522,7 +560,9 @@
         "url": "https://ftp.halifax.rwth-aachen.de/zorinos/18/Zorin-OS-18.2-Education-64-bit.iso",
         "hash": "f10227c7f8edc97b43a78975e3c88dad66d94ef36bd14bb688a56281015de6ef"
       }
-    ]
+    ],
+    "descEn": "A familiar desktop with bundled applications",
+    "guideEn": "Select Try or Install Zorin OS in the boot menu. Test audio, Wi-Fi and display in the live session. Open Install Zorin OS and choose your language, layout and installation type. The edition determines the desktop and apps."
   },
   {
     "id": "gentoo",
@@ -543,9 +583,12 @@
       {
         "de": "Minimal · консоль",
         "url": "https://distfiles.gentoo.org/releases/amd64/autobuilds/20261217T134558Z/install-amd64-minimal-20261217T134558Z.iso",
-        "hash": "b9d74db97b9ce4069c45f725374b8a090c8a7ef56f2edb3a874f731d29adb6c738cf970b3c6b3608d54bde06945f8083f99924ea4e42613511daa6eb854504b2"
+        "hash": "b9d74db97b9ce4069c45f725374b8a090c8a7ef56f2edb3a874f731d29adb6c738cf970b3c6b3608d54bde06945f8083f99924ea4e42613511daa6eb854504b2",
+        "deEn": "Minimal · console"
       }
-    ]
+    ],
+    "descEn": "Manual installation with the AMD64 Gentoo Handbook",
+    "guideEn": "Open a terminal in LiveGUI or use the Minimal console. Both images support manual installation. Follow the AMD64 Gentoo Handbook. Check the network and clock, choose a stage3 archive and profile, then configure Portage, the kernel and bootloader. Install the target desktop separately."
   },
   {
     "id": "elementary",
@@ -564,6 +607,131 @@
         "hash": "bda93040d08c05911fb159f8150bf8f4ef2db6567ef6e2acd197cb6f395d3446",
         "filename": "elementaryos-8.1-stable-amd64.20260219.iso"
       }
-    ]
+    ],
+    "descEn": "A minimalist Pantheon desktop",
+    "guideEn": "Boot from USB and choose your language and layout. Test hardware in demo mode. Review the partitioning options carefully. To keep Windows, avoid erasing the entire disk. Create a user during setup after rebooting."
+  },
+  {
+    "id": "artix",
+    "name": "Artix Linux",
+    "version": "2026.11.02",
+    "icon": "artix",
+    "color": "#38bde8",
+    "group": "Гибкие",
+    "desc": "Система на базе Arch с выбором init вместо systemd",
+    "home": "https://artixlinux.org/download.php",
+    "guide": "В графической сессии запустите Calamares, выберите язык, часовой пояс и раскладку. Проверьте разделы и загрузчик. Образы Base предназначены для ручной установки из консоли. Используйте инструкции для выбранной системы инициализации.",
+    "options": [
+      {
+        "de": "Xfce · OpenRC",
+        "url": "https://mirror3.artixlinux.org/iso/artix-xfce-openrc-20261102-x86_64.iso",
+        "hash": "876e3389b64ef8e801316adf9e41e9ced22c74865d4662c204f269cae1a3691a",
+        "version": "2026.11.02"
+      },
+      {
+        "de": "Xfce · dinit",
+        "url": "https://download.artixlinux.org/iso/artix-xfce-dinit-20261102-x86_64.iso",
+        "hash": "cdd1b0186a563b2f99caed4d5bc21fd1d6084222d87778531ccfbb26f0a9ddcb",
+        "version": "2026.11.02"
+      },
+      {
+        "de": "Cinnamon · OpenRC",
+        "url": "https://mirror3.artixlinux.org/iso/artix-cinnamon-openrc-20261102-x86_64.iso",
+        "hash": "6ed11a92b44dbe8d97e5ad81e41562e2ad33fe35e99bdf873080a5452ff32e60",
+        "version": "2026.11.02"
+      },
+      {
+        "de": "Community GTK · OpenRC",
+        "url": "https://download.artixlinux.org/iso/artix-community-gtk-openrc-20261102-x86_64.iso",
+        "hash": "9ed5fe11685b910581aad8d3a9add7a70e673d18089eb2e42f85d0dc40842894",
+        "version": "2026.11.02"
+      },
+      {
+        "de": "Community Qt · OpenRC",
+        "url": "https://mirror3.artixlinux.org/iso/artix-community-qt-openrc-20261104-x86_64.iso",
+        "hash": "3c5a0a0665e7de0228642fb1d3173f70a283d484c2833c6d340f6f742ee260fe",
+        "version": "2026.11.04"
+      },
+      {
+        "de": "LXDE · OpenRC",
+        "url": "https://mirror3.artixlinux.org/iso/artix-lxde-openrc-20261102-x86_64.iso",
+        "hash": "78853654335145a8d17cd27c7b8f2cf0fadecce3f940a3798ddeb2f65024bba0",
+        "version": "2026.11.02"
+      },
+      {
+        "de": "LXQt · OpenRC",
+        "url": "https://mirror3.artixlinux.org/iso/artix-lxqt-openrc-20261102-x86_64.iso",
+        "hash": "3248bd20cae3dcaa92476f6d046556c1da018085f7bf8d0660fda4a0e477fd48",
+        "version": "2026.11.02"
+      },
+      {
+        "de": "MATE · OpenRC",
+        "url": "https://mirror3.artixlinux.org/iso/artix-mate-openrc-20261102-x86_64.iso",
+        "hash": "d4b212cdf0fed3b78b1fb0dd2cfe2fa0421c0844ae927e38d90b8fb750ad2924",
+        "version": "2026.11.02"
+      },
+      {
+        "de": "KDE Plasma · OpenRC",
+        "url": "https://mirror3.artixlinux.org/iso/artix-plasma-openrc-20261104-x86_64.iso",
+        "hash": "682fd6e5a671779e9db00a9f3b4c54b40c895decd7adcaf6d4e2b45d85d1343c",
+        "version": "2026.11.04"
+      },
+      {
+        "de": "Cinnamon · dinit",
+        "url": "https://download.artixlinux.org/iso/artix-cinnamon-dinit-20261102-x86_64.iso",
+        "hash": "069270ff37b7d2b45dbbc65f225bed8baf4d54fbfb9e1edc23051654186f1471",
+        "version": "2026.11.02"
+      },
+      {
+        "de": "LXDE · dinit",
+        "url": "https://download.artixlinux.org/iso/artix-lxde-dinit-20261102-x86_64.iso",
+        "hash": "ad774dd1b243cc1e2a8a78be44a7c9259c3f17cbc04eb925847b78e32037f023",
+        "version": "2026.11.02"
+      },
+      {
+        "de": "LXQt · dinit",
+        "url": "https://download.artixlinux.org/iso/artix-lxqt-dinit-20261102-x86_64.iso",
+        "hash": "98f8318837ef9686308b40c4fe065adb3ec310228a617368f1404f4456641d51",
+        "version": "2026.11.02"
+      },
+      {
+        "de": "MATE · dinit",
+        "url": "https://download.artixlinux.org/iso/artix-mate-dinit-20261102-x86_64.iso",
+        "hash": "95af574e4ff3167a8c6e477ce9ca795668c8d67f692f3d0230d8c726f6c21ee9",
+        "version": "2026.11.02"
+      },
+      {
+        "de": "KDE Plasma · dinit",
+        "url": "https://download.artixlinux.org/iso/artix-plasma-dinit-20261104-x86_64.iso",
+        "hash": "de79c14789c6af5e20621a0a92023f74f039634031f6593f8019a68c3eb47561",
+        "version": "2026.11.04"
+      },
+      {
+        "de": "Base · OpenRC",
+        "url": "https://mirror3.artixlinux.org/iso/artix-base-openrc-20261102-x86_64.iso",
+        "hash": "073d206b69c92cb3cb12848dce9886873fc868137b6cc2d9a724f4e14121dbc8",
+        "version": "2026.11.02"
+      },
+      {
+        "de": "Base · dinit",
+        "url": "https://download.artixlinux.org/iso/artix-base-dinit-20261102-x86_64.iso",
+        "hash": "24eb7fa5141c185130de21ae63accdaefeebf26fb261f29a07f3f7f3e2787ed3",
+        "version": "2026.11.02"
+      },
+      {
+        "de": "Base · runit",
+        "url": "https://download.artixlinux.org/iso/artix-base-runit-20261102-x86_64.iso",
+        "hash": "aa352a020d4b4134560c1a7fb7b3aafa548a4d58aad21c178af9b82a06b08b03",
+        "version": "2026.11.02"
+      },
+      {
+        "de": "Base · s6",
+        "url": "https://mirror3.artixlinux.org/iso/artix-base-s6-20261102-x86_64.iso",
+        "hash": "beaae76d48ce9b79b84f46902cd7369fe751ab9a8b59f2306a78b8b1c1d855af",
+        "version": "2026.11.02"
+      }
+    ],
+    "descEn": "An Arch-based system with a choice of init systems",
+    "guideEn": "For a desktop ISO, open Calamares and choose a language, time zone and keyboard layout. Check partitions and bootloader settings. Base images require manual installation in the console. Follow the instructions for your chosen init system."
   }
 ]

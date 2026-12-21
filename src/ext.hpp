@@ -6,7 +6,8 @@ namespace ext {
 using u32 = uint32_t;
 using u16 = uint16_t;
 template <typename T> T number(const Bytes& data, size_t pos) {
-    require(pos <= data.size() && sizeof(T) <= data.size() - pos, "Повреждённые метаданные ext");
+    require(pos <= data.size() && sizeof(T) <= data.size() - pos,
+            localize("Повреждённые метаданные ext", "Corrupt ext metadata"));
     T x;
     memcpy(&x, data.data() + pos, sizeof x);
     return x;
@@ -48,7 +49,8 @@ class Volume final : public FileTree {
     array<Cache, 32> pages;
     PageBuffer aligned{65536};
     void readAt(u64 off, void* out, size_t n) {
-        require(off <= size && n <= size - off, "Данные за границей раздела");
+        require(off <= size && n <= size - off,
+                localize("Данные за границей раздела", "Data outside partition"));
         while (n) {
             constexpr u64 page = 65536;
             auto key = off / page;
@@ -56,7 +58,7 @@ class Volume final : public FileTree {
             if (cache.key != key) {
                 auto begin = key * page;
                 auto len = min(page, size - begin);
-                require(len % sector == 0, "Неверная граница сектора");
+                require(len % sector == 0, localize("Неверная граница сектора", "Invalid sector alignment"));
                 cache.key = UINT64_MAX;
                 cache.data.resize(len);
                 seek(disk, base + begin);
@@ -77,14 +79,14 @@ class Volume final : public FileTree {
         return data;
     }
     u64 addr(u64 b) {
-        require(b > 0 && b < blocks, "Повреждён адрес блока");
+        require(b > 0 && b < blocks, localize("Повреждён адрес блока", "Corrupt block address"));
         return b * block;
     }
     u64 extent(const Bytes& data, u32 logical, int level = -1) {
-        require(word(data, 0) == 0xf30a, "Повреждён заголовок extents");
+        require(word(data, 0) == 0xf30a, localize("Повреждён заголовок extents", "Corrupt extent header"));
         u16 n = word(data, 2), depth = word(data, 6);
         require(depth <= 5 && (level < 0 || level == depth) && 12ull * (n + 1) <= data.size(),
-                "Некорректное дерево extents");
+                localize("Некорректное дерево extents", "Invalid extent tree"));
         size_t lo = 0, hi = n;
         while (lo < hi) {
             size_t mid = (lo + hi) / 2;
@@ -129,10 +131,10 @@ class Volume final : public FileTree {
             }
             return b;
         }
-        throw runtime_error("Слишком большой номер блока");
+        throw runtime_error(localize("Слишком большой номер блока", "Block number too large"));
     }
     Node inode(u32 id) {
-        require(id > 0 && id <= inodes, "Недопустимый inode");
+        require(id > 0 && id <= inodes, localize("Недопустимый inode", "Invalid inode"));
         u32 group = (id - 1) / perGroup;
         auto gd = slice(table + u64(group) * desc, desc);
         u64 first = dword(gd, 8);
@@ -146,14 +148,18 @@ class Volume final : public FileTree {
         return {id, bytes, mode, dword(b, 32), Bytes(b.begin() + 40, b.begin() + 100)};
     }
     void readable(const Node& node) {
-        require(node.regular() || node.dir(), "Ссылки и специальные файлы не открываются");
+        require(node.regular() || node.dir(), localize("Ссылки и специальные файлы не открываются",
+                                                       "Links and special files cannot be opened"));
         require(!(node.flags & (0x800 | 0x10000000 | 0x4 | 0x00100000)),
-                "Шифрование, inline data или сжатие не поддерживаются");
-        require(node.bytes <= size && node.bytes / block <= UINT32_MAX, "Недопустимый размер файла");
+                localize("Шифрование, inline data или сжатие не поддерживаются",
+                         "Encryption, inline data and compression are unsupported"));
+        require(node.bytes <= size && node.bytes / block <= UINT32_MAX,
+                localize("Недопустимый размер файла", "Invalid file size"));
     }
     vector<Entry> children(const Node& node) {
         readable(node);
-        require(node.dir() && node.bytes <= 128 * 1024 * 1024, "Не поддерживается такой каталог");
+        require(node.dir() && node.bytes <= 128 * 1024 * 1024,
+                localize("Не поддерживается такой каталог", "Unsupported directory"));
         vector<Entry> result;
         Bytes b(block);
         for (u32 i = 0; u64(i) * block < node.bytes; ++i) {
@@ -164,14 +170,16 @@ class Volume final : public FileTree {
             for (size_t p = 0; p < block;) {
                 u32 id = dword(b, p);
                 u16 span = word(b, p + 4);
-                require(span >= 8 && span % 4 == 0 && span <= block - p, "Некорректная запись каталога");
+                require(span >= 8 && span % 4 == 0 && span <= block - p,
+                        localize("Некорректная запись каталога", "Invalid directory entry"));
                 auto len = b[p + 6];
-                require(len <= span - 8, "Некорректное имя файла");
+                require(len <= span - 8, localize("Некорректное имя файла", "Invalid filename"));
                 if (id && len) {
                     string name((char*)b.data() + p + 8, len);
                     if (name != "." && name != ".." && name.find('/') == string::npos &&
                         name.find('\0') == string::npos) {
-                        require(result.size() < 100000, "Слишком большой каталог");
+                        require(result.size() < 100000,
+                                localize("Слишком большой каталог", "Directory too large"));
                         result.push_back({name, inode(id)});
                     }
                 }
@@ -194,20 +202,24 @@ class Volume final : public FileTree {
         : disk(move(f)), base(offset), size(count), sector(align) {
         require(count >= 2048 && count <= INT64_MAX && offset <= INT64_MAX - count && align &&
                     count % align == 0 && offset % align == 0,
-                "Неверная геометрия раздела");
+                localize("Неверная геометрия раздела", "Invalid partition geometry"));
         auto sb = slice(1024, 1024);
-        require(word(sb, 56) == 0xef53, "Файловая система не ext2/3/4");
+        require(word(sb, 56) == 0xef53,
+                localize("Файловая система не ext2/3/4", "Not an ext2/3/4 file system"));
         u32 flags = dword(sb, 96), ro = dword(sb, 100);
         require((flags & ~0x322c2u) == 0 && (ro & 0x200) == 0,
-                "Неподдерживаемые возможности ext или требуется восстановление журнала");
-        require((word(sb, 58) & 3) == 1, "Раздел не был корректно отключён. Проверьте его в Linux.");
+                localize("Неподдерживаемые возможности ext или требуется восстановление журнала",
+                         "Unsupported ext features or journal recovery required"));
+        require((word(sb, 58) & 3) == 1, localize("Раздел не был корректно отключён. Проверьте его в Linux.",
+                                                  "Partition was not cleanly unmounted. Check it in Linux."));
         auto log = dword(sb, 24);
-        require(log <= 2, "Поддерживаются блоки 1–4 КиБ");
+        require(log <= 2, localize("Поддерживаются блоки 1–4 КиБ", "Only 1–4 KiB blocks are supported"));
         block = 1024u << log;
         blocks = dword(sb, 4);
         if (flags & 128)
             blocks += u64(dword(sb, 336)) << 32;
-        require(blocks > 1 && blocks <= size / block, "Неверное число блоков");
+        require(blocks > 1 && blocks <= size / block,
+                localize("Неверное число блоков", "Invalid block count"));
         size = blocks * block;
         inodes = dword(sb, 0);
         perGroup = dword(sb, 40);
@@ -215,7 +227,7 @@ class Volume final : public FileTree {
         inodeSize = dword(sb, 76) ? word(sb, 88) : 128;
         require(perGroup && perGroup <= block * 8 && desc >= 32 && desc <= block && inodeSize >= 128 &&
                     inodeSize <= block,
-                "Неверная геометрия ext");
+                localize("Неверная геометрия ext", "Invalid ext geometry"));
         table = block == 1024 ? 2048 : block;
         type = (flags & 0x2c0) ? "ext4" : ((dword(sb, 92) & 4) ? "ext3" : "ext2");
         label = string((char*)sb.data() + 120, 16);
@@ -231,7 +243,8 @@ class Volume final : public FileTree {
         }
         if (pos >= 0) {
             auto& e = current.at(pos);
-            require(nodes.size() < 128 && e.node.dir(), "Невозможно перейти в каталог");
+            require(nodes.size() < 128 && e.node.dir(),
+                    localize("Невозможно перейти в каталог", "Cannot enter directory"));
             nodes.push_back(e.node);
             path.push_back(e.name);
         }
@@ -248,7 +261,7 @@ class Volume final : public FileTree {
     u64 fileSize(int pos) override {
         auto& n = current.at(pos).node;
         readable(n);
-        require(n.regular(), "Выберите обычный файл");
+        require(n.regular(), localize("Выберите обычный файл", "Select a regular file"));
         return n.bytes;
     }
     void copy(int pos, u64 limit, const Sink& send) override {

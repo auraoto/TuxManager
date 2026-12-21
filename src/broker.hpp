@@ -5,7 +5,7 @@
 namespace broker {
 void sendJson(HANDLE pipe, const J& value) {
     auto s = dump(value);
-    require(s.size() < 32 * chunk, "Слишком большой ответ");
+    require(s.size() < 32 * chunk, localize("Слишком большой ответ", "Reply too large"));
     DWORD n = DWORD(s.size());
     writeAll(pipe, &n, 4);
     writeAll(pipe, s.data(), n);
@@ -13,7 +13,7 @@ void sendJson(HANDLE pipe, const J& value) {
 J receive(HANDLE pipe, DWORD limit = 32 * chunk) {
     DWORD n = 0;
     readExact(pipe, &n, 4);
-    require(n && n <= limit, "Размер сообщения вне диапазона");
+    require(n && n <= limit, localize("Размер сообщения вне диапазона", "Invalid message size"));
     string s(n, 0);
     readExact(pipe, s.data(), n);
     return J::parse(s);
@@ -23,16 +23,17 @@ wstring pipeName(wstring token) {
 }
 int run(wstring mode, wstring token) {
     require(token.size() == 32 && token.find_first_not_of(L"0123456789abcdef") == wstring::npos,
-            "Некорректный идентификатор");
+            localize("Некорректный идентификатор", "Invalid ID"));
     auto pipe = file(pipeName(token), GENERIC_READ | GENERIC_WRITE, 0, OPEN_EXISTING,
                      SECURITY_SQOS_PRESENT | SECURITY_IDENTIFICATION);
     ULONG pid = 0;
-    check(GetNamedPipeServerProcessId(pipe, &pid), "Неизвестный клиент");
+    check(GetNamedPipeServerProcessId(pipe, &pid), localize("Неизвестный клиент", "Unknown client"));
     Handle process(OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid));
     wchar_t path[32768];
     DWORD n = size(path);
-    check(QueryFullProcessImageNameW(process, 0, path, &n), "Клиент недоступен");
-    require(fs::equivalent(path, exe), "Другой клиент");
+    check(QueryFullProcessImageNameW(process, 0, path, &n),
+          localize("Клиент недоступен", "Client unavailable"));
+    require(fs::equivalent(path, exe), localize("Другой клиент", "Unexpected client"));
     try {
         if (mode == L"--usb") {
             auto job = receive(pipe, 65536);
@@ -49,7 +50,7 @@ int run(wstring mode, wstring token) {
             sendJson(pipe, {{"success", true}});
             return 0;
         }
-        require(mode == L"--reader", "Некорректный режим");
+        require(mode == L"--reader", localize("Некорректный режим", "Invalid mode"));
         vector<disks::Partition> parts;
         unique_ptr<ext::FileTree> volume;
 #ifdef TUX_TEST
@@ -57,12 +58,16 @@ int run(wstring mode, wstring token) {
         sendJson(pipe, {{"parts", J::array({"fixture"})}});
 #else
         require(MessageBoxW(nullptr,
-                            L"Разрешить Tux Manager чтение незашифрованных разделов ext2/3/4 и Btrfs на этом "
-                            L"компьютере? Права пользователей Linux не применяются. Открывайте только свои "
-                            L"диски или диски с разрешения владельца.",
-                            L"Tux Manager · Файлы Linux",
+                            localize(L"Разрешить Tux Manager чтение незашифрованных разделов ext2/3/4 и "
+                                     L"Btrfs на этом компьютере? Права пользователей Linux не применяются. "
+                                     L"Открывайте только свои диски или диски с разрешения владельца.",
+                                     L"Allow Tux Manager to read unencrypted ext2/3/4 and Btrfs partitions "
+                                     L"on this computer? Linux user permissions do not apply. Only access "
+                                     L"your own drives or drives you have permission to read."),
+
+                            localize(L"Tux Manager · Файлы Linux", L"Tux Manager · Linux files"),
                             MB_YESNO | MB_DEFBUTTON2 | MB_ICONINFORMATION | MB_SETFOREGROUND) == IDYES,
-                "Открытие отменено");
+                localize("Открытие отменено", "Opening cancelled"));
         sendJson(pipe, {{"parts", disks::scan(parts)}});
 #endif
         for (;;) {
@@ -81,7 +86,7 @@ int run(wstring mode, wstring token) {
                     volume = move(next);
                     sendJson(pipe, list);
                 } else {
-                    require(bool(volume), "Сначала откройте раздел");
+                    require(bool(volume), localize("Сначала откройте раздел", "Open a partition first"));
                     if (action == "list")
                         sendJson(pipe, volume->list(row));
                     else if (action == "preview" || action == "save") {
@@ -92,7 +97,7 @@ int run(wstring mode, wstring token) {
                         streaming = true;
                         volume->copy(row, len, [&](auto p, DWORD bytes) { writeAll(pipe, p, bytes); });
                     } else
-                        throw runtime_error("Неизвестное действие");
+                        throw runtime_error(localize("Неизвестное действие", "Unknown action"));
                 }
             } catch (const exception& e) {
                 if (streaming)
@@ -113,14 +118,14 @@ struct Connection {
     explicit Connection(bool usb) {
         BYTE random[16];
         require(BCryptGenRandom(nullptr, random, sizeof(random), BCRYPT_USE_SYSTEM_PREFERRED_RNG) == 0,
-                "Создание канала");
+                localize("Создание канала", "Creating a pipe"));
         auto token = wide(hexString(random, 16));
         pipe = Handle(
             CreateNamedPipeW(pipeName(token).c_str(), PIPE_ACCESS_DUPLEX | FILE_FLAG_FIRST_PIPE_INSTANCE,
                              PIPE_TYPE_BYTE | PIPE_READMODE_BYTE | PIPE_NOWAIT | PIPE_REJECT_REMOTE_CLIENTS,
                              1, chunk, chunk, 0, nullptr));
-        check(pipe.valid(), "Канал связи");
-        auto args = wstring(usb ? L"--usb " : L"--reader ") + token;
+        check(pipe.valid(), localize("Канал связи", "Communication pipe"));
+        auto args = wstring(usb ? L"--usb " : L"--reader ") + token + (useEnglish ? L" --en" : L"");
         SHELLEXECUTEINFOW info{sizeof(info)};
         info.fMask = SEE_MASK_NOCLOSEPROCESS | SEE_MASK_NOASYNC | SEE_MASK_FLAG_NO_UI;
         info.hwnd = window;
@@ -133,21 +138,24 @@ struct Connection {
         info.lpFile = exe.c_str();
         info.lpParameters = args.c_str();
         info.nShow = SW_HIDE;
-        check(ShellExecuteExW(&info), "Доступ администратора не предоставлен");
+        check(ShellExecuteExW(&info),
+              localize("Доступ администратора не предоставлен", "Administrator access was not granted"));
         Handle child(info.hProcess);
         auto start = GetTickCount64();
         for (;;) {
             if (ConnectNamedPipe(pipe, nullptr) || GetLastError() == ERROR_PIPE_CONNECTED)
                 break;
-            require(GetLastError() == ERROR_PIPE_LISTENING && GetTickCount64() - start < 30000 &&
-                        WaitForSingleObject(child, 50) == WAIT_TIMEOUT,
-                    "Не удалось подключиться к помощнику");
+            require(
+                GetLastError() == ERROR_PIPE_LISTENING && GetTickCount64() - start < 30000 &&
+                    WaitForSingleObject(child, 50) == WAIT_TIMEOUT,
+                localize("Не удалось подключиться к помощнику", "Could not connect to the helper process"));
         }
         ULONG id = 0;
-        check(GetNamedPipeClientProcessId(pipe, &id), "Проверка процесса");
-        require(id == GetProcessId(child), "Неверный процесс");
+        check(GetNamedPipeClientProcessId(pipe, &id), localize("Проверка процесса", "Checking process"));
+        require(id == GetProcessId(child), localize("Неверный процесс", "Unexpected process"));
         DWORD mode = PIPE_READMODE_BYTE | PIPE_WAIT;
-        check(SetNamedPipeHandleState(pipe, &mode, nullptr, nullptr), "Режим соединения");
+        check(SetNamedPipeHandleState(pipe, &mode, nullptr, nullptr),
+              localize("Режим соединения", "Connection mode"));
     }
     J reply() {
         auto j = receive(pipe);
@@ -194,7 +202,7 @@ struct Browser {
     J list(string action, int row) {
         if (image && action == "list")
             return image->list(row);
-        require(bool(service), "Сначала выберите раздел");
+        require(bool(service), localize("Сначала выберите раздел", "Select a partition first"));
         return service->command(action, row);
     }
     void copy(int row, bool preview, const Sink& sink, Progress notify) {
@@ -205,14 +213,14 @@ struct Browser {
             image->copy(row, n, [&](auto data, DWORD count) {
                 sink(data, count);
                 done += count;
-                notify("Копирование", done, n);
+                notify(localize("Копирование", "Copying"), done, n);
             });
             return;
         }
-        require(bool(service), "Сначала откройте раздел");
+        require(bool(service), localize("Сначала откройте раздел", "Open a partition first"));
         try {
             u64 n = service->command(preview ? "preview" : "save", row).at("bytes");
-            require(n <= limit, "Неверный размер");
+            require(n <= limit, localize("Неверный размер", "Invalid size"));
             Bytes bytes(chunk);
             u64 done = 0;
             while (done < n) {
@@ -220,7 +228,7 @@ struct Browser {
                 readExact(service->pipe, bytes.data(), count);
                 sink(bytes.data(), count);
                 done += count;
-                notify("Копирование", done, n);
+                notify(localize("Копирование", "Copying"), done, n);
             }
         } catch (...) {
             close();
